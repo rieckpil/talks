@@ -8,16 +8,24 @@ transition: pt-fade
 header: 'Agentic Testing for Spring Boot · Live Webinar · 17.12.2026'
 footer: '![](../../shared/assets/logo.webp) Philip Riecks · [@rieckpil](https://x.com/rieckpil) · [PragmaTech GmbH](https://pragmatech.digital/)'
 style: |
-  .roof { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 0.2em; font-family: 'Architects Daughter', cursive; }
-  .roof .top { width: 92%; box-sizing: border-box; text-align: center; font-size: 1.3em; padding: 0.55em 0.8em; border: 3px solid var(--pt-heading); background: var(--pt-bg-1); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); transform: rotate(-0.4deg); position: relative; z-index: 1; }
+  .roof { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 76px; font-family: 'Architects Daughter', cursive; }
+  .roof .top { width: 96%; box-sizing: border-box; text-align: center; font-size: 1.15em; padding: 0.4em 0.8em; border: 3px solid var(--pt-heading); background: var(--pt-bg-1); border-radius: 3px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); position: relative; z-index: 1; }
+  .roof .top::before { content: ''; position: absolute; left: -3px; right: -3px; bottom: calc(100% + 3px); height: 72px; background: var(--pt-heading); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .roof .top::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: calc(100% + 3px); height: 62px; background: var(--pt-bg-1); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
   .roof .top small { display: block; font-size: 0.6em; color: var(--pt-muted); }
-  .roof .pillars { display: flex; justify-content: space-between; width: 84%; gap: 24px; }
-  .roof .pillar { flex: 1; box-sizing: border-box; text-align: center; font-size: 1.05em; padding: 1.3em 0.6em 1.1em; border: 3px solid var(--pt-heading); border-top: none; background: var(--pt-bg-1); border-radius: 4px 4px 20px 14px / 4px 4px 14px 20px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); min-height: 190px; display: flex; flex-direction: column; justify-content: center; opacity: 0.45; }
-  .roof .pillar b { font-size: 1.7em; display: block; color: var(--pt-link); }
-  .roof .pillar small { display: block; font-size: 0.65em; color: var(--pt-muted); margin-top: 0.4em; }
-  .roof .pillar.on { opacity: 1; border-color: var(--pt-link); color: var(--pt-link); box-shadow: 0 0 0 4px rgba(14,165,233,0.18), 2px 3px 0 rgba(15,23,42,0.12); }
+  .roof .pillars { display: flex; justify-content: space-around; width: 90%; }
+  .roof .pillar { width: 21%; display: flex; flex-direction: column; align-items: stretch; opacity: 0.4; }
+  .roof .pillar::before, .roof .pillar::after { content: ''; display: block; height: 20px; margin: 0 -14px; border: 3px solid var(--pt-heading); background: var(--pt-bg-1); border-radius: 6px 6px 2px 2px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); }
+  .roof .pillar::after { border-radius: 2px 2px 6px 6px; }
+  .roof .pillar .plate { box-sizing: border-box; min-height: 215px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0.5em 0.4em; border-left: 3px solid var(--pt-heading); border-right: 3px solid var(--pt-heading); background: repeating-linear-gradient(90deg, var(--pt-bg-1) 0 15px, rgba(15,23,42,0.12) 15px 19px); font-size: 0.95em; }
+  .roof .pillar .plate > * { background: var(--pt-bg-1); padding: 0 0.35em; }
+  .roof .pillar b { font-size: 1.6em; display: block; color: var(--pt-link); }
+  .roof .pillar small { display: block; font-size: 0.65em; color: var(--pt-muted); margin-top: 0.3em; }
+  .roof .pillar.on { opacity: 1; color: var(--pt-link); }
+  .roof .pillar.on::before, .roof .pillar.on::after, .roof .pillar.on .plate { border-color: var(--pt-link); }
+  .roof .pillar.on .plate { box-shadow: 0 0 22px rgba(14,165,233,0.35); }
   .roof .pillar.gone { visibility: hidden; }
-  .roof .floor { width: 100%; box-sizing: border-box; text-align: center; font-size: 0.9em; padding: 0.35em; border-top: 5px solid var(--pt-heading); margin-top: 0; color: var(--pt-muted); }
+  .roof .floor { width: 100%; box-sizing: border-box; text-align: center; font-size: 0.9em; padding: 0.3em; border-top: 5px solid var(--pt-heading); margin-top: 0; color: var(--pt-muted); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
   .two .sketch { font-size: 1.4em; padding: 0.9em 0.8em; }
   .two .sketch small { font-size: 0.65em; }
@@ -136,11 +144,11 @@ Notes:
 <!-- header: 'Agentic Testing for Spring Boot · Agenda' -->
 
 <div class="roof">
-  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
   <div class="pillars">
-    <div class="pillar on"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
-    <div class="pillar on"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
-    <div class="pillar on"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
   </div>
   <div class="floor">your codebase</div>
 </div>
@@ -157,11 +165,11 @@ Notes:
 <!-- header: 'Agentic Testing for Spring Boot · Pillar 1' -->
 
 <div class="roof">
-  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
   <div class="pillars">
-    <div class="pillar on"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
-    <div class="pillar"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
-    <div class="pillar"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
+    <div class="pillar"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
+    <div class="pillar"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
   </div>
   <div class="floor">your codebase</div>
 </div>
@@ -214,11 +222,11 @@ Notes:
 <!-- header: 'Agentic Testing for Spring Boot · Pillar 2' -->
 
 <div class="roof">
-  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
   <div class="pillars">
-    <div class="pillar"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
-    <div class="pillar on"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
-    <div class="pillar"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+    <div class="pillar"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
+    <div class="pillar"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
   </div>
   <div class="floor">your codebase</div>
 </div>
@@ -287,11 +295,11 @@ Notes:
 <!-- header: 'Agentic Testing for Spring Boot · Pillar 3' -->
 
 <div class="roof">
-  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
   <div class="pillars">
-    <div class="pillar"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
-    <div class="pillar"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
-    <div class="pillar on"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+    <div class="pillar"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
+    <div class="pillar"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
   </div>
   <div class="floor">your codebase</div>
 </div>
@@ -399,11 +407,11 @@ Notes:
 <!-- header: 'Agentic Testing for Spring Boot · Wrap-up' -->
 
 <div class="roof">
-  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
   <div class="pillars">
-    <div class="pillar on"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
-    <div class="pillar on"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
-    <div class="pillar gone"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
+    <div class="pillar gone"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
   </div>
   <div class="floor">your codebase</div>
 </div>
