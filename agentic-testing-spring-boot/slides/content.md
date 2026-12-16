@@ -402,6 +402,53 @@ Notes:
 
 ---
 
+<!-- _class: light reveal -->
+
+## Context caching: guard the context count
+
+<div class="flow big">
+  <div class="sketch">🧪 Test run</div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">🔍 Spring Test Profiler<small>contextsCreated</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch bad">🚨 CI fails<small>more than X contexts</small></div>
+</div>
+
+* A new `@DirtiesContext` or `@MockitoBean` mix = a new context
+* The agent cannot silently add context number X+1
+
+<!--
+Notes:
+- Spring Test Profiler writes target/spring-test-profiler/results.json with contextsCreated.
+- CI step: compare contextsCreated with the pinned number (jq plus a small shell check) and fail the build when it grows.
+- Agents add a new @MockitoBean or @DirtiesContext without thinking about it. The guard catches this in the PR.
+- Deep dive: the-need-for-speed talk. Repo: PragmaTech-GmbH/spring-test-profiler.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Test parallelization
+
+<div class="flow big">
+  <div class="sketch bad">🗃️ Test data setup<small>tests collide on rows</small></div>
+  <div class="sketch bad">🔌 Shared resources<small>DB, ports, containers</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch good">✅ Solvable now<small>the agent refactors the suite</small></div>
+</div>
+
+* Unit tests: parallel is easy. Integration tests: that was the hard part
+
+<!--
+Notes:
+- Hard for integration tests: data setup (fixed IDs, shared tables, cleanup between tests) and resource sharing (one DB, one Testcontainer, fixed ports).
+- Solvable now: the agent does the tedious refactoring (unique data per test, no cleanup, no shared mutable state) when a skill tells it the rules.
+- Enable with junit.jupiter.execution.parallel.enabled=true in junit-platform.properties.
+-->
+
+---
+
 <!-- _class: light metrics -->
 
 ## Before and after
@@ -483,6 +530,52 @@ Notes:
 </div>
 
 * Same command as local
+
+---
+
+<!-- _class: light reveal -->
+
+## Local: one environment per agent session
+
+<div class="flow big">
+  <div class="sketch">🌳 Worktree<small>own code</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">🐳 Docker Compose<small>own app, DB, ports</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch good">🪝 Hook starts it<small>no port clashes</small></div>
+</div>
+
+* Parallel sessions do not fight over port 8080 or one database
+
+<!--
+Notes:
+- Blog post: pragmatech.digital/blog/composable-docker-environment-per-claude-code-session
+- Git worktrees give each session its own code, not its own running app. Sessions compete for ports and share one database.
+- Idea: a SessionStart hook starts a Compose environment per worktree in the background. Each worktree claims a slot that sets its ports. A status line shows where it runs. A hook removes it with the worktree.
+- High level only. Cost: more hardware.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Local: the agent checks the real app
+
+<div class="flow big">
+  <div class="sketch">🤖 Agent<small>changes the code</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">🎭 Playwright MCP<small>clicks through the UI</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch good">🐳 Its own environment<small>real running system</small></div>
+</div>
+
+* Not only green tests: the agent sees the feature work
+
+<!--
+Notes:
+- A local Playwright MCP server lets the agent drive a browser against the app from its own environment.
+- Keep it high level: no setup details. The environment from the previous slide makes this safe for parallel sessions.
+-->
 
 ---
 
