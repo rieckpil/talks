@@ -80,6 +80,28 @@ Notes:
 
 ---
 
+<!-- _class: light -->
+
+## Help Me Understand You Better
+
+![bg right:36% h:420](../../shared/assets/agentic-testing-spring-boot/mentimeter-qr.png)
+
+Go to [menti.com](https://www.menti.com/) and enter the code **0000 0000**.
+
+Please answer **anonymously**. I show the results in a few minutes.
+
+<!--
+Notes:
+- TODO: create the Menti poll, replace the QR image (shared/assets/agentic-testing-spring-boot/mentimeter-qr.png) and the code.
+- Poll ideas (keep it to 3 questions):
+  1. Which agent do you use? (Claude Code, Codex, Copilot, Cursor, none)
+  2. How much do you trust the tests your agent writes? (scale 1-5)
+  3. How did your team treat testing in the past? (core part of the work / afterthought / only for the coverage number)
+- Results come back in the "Back to your poll" slide in the why part.
+-->
+
+---
+
 <!-- _class: light statement reveal -->
 
 # Which agent do you use?
@@ -137,6 +159,77 @@ Notes:
 <!-- _class: light statement -->
 
 # Tests are the **steering wheel** of your agent
+
+---
+
+<!-- _class: light statement -->
+
+# No tests, no agent. Otherwise the agent **goes wild**
+
+<!--
+Notes:
+- Tests are non-negotiable. Without them nothing stops the agent from breaking things at full speed.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Testing was often an afterthought
+
+<div class="flow big">
+  <div class="sketch bad">🤷 Did not care<small>"we test later"</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch bad">📋 Copy and paste<small>what others did</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch bad">📊 80% coverage<small>no meaning</small></div>
+</div>
+
+* Many teams were already here before the agents
+
+<!--
+Notes:
+- Be kind: this is normal, not a failure of one team. The pressure was on features.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Now the agent makes it worse
+
+<div class="flow big">
+  <div class="sketch accent">🤖 Agent suggests<small>tests and code</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch bad">👍 You accept<small>no judgment</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch bad">🛡️ Feeling of safety<small>but it is false</small></div>
+</div>
+
+* You cannot judge a test if you never learned what a good one is
+
+<!--
+Notes:
+- The risk is not the agent. The risk is blind trust plus missing judgment.
+-->
+
+---
+
+<!-- _class: light -->
+
+## Back to your poll
+
+<div class="flow big">
+  <div class="sketch accent">📊 Your poll results<small>live from Menti</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch good">🏛️ The three pillars<small>our way out</small></div>
+</div>
+
+<!--
+Notes:
+- TODO: show the live Menti results here (trust in agent tests, how testing was treated).
+- Link it: this is why the three pillars matter.
+-->
 
 ---
 
