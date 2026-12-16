@@ -5,11 +5,33 @@ title: 'Agentic Testing for Spring Boot'
 class: light
 paginate: true
 transition: pt-fade
-header: 'Agentic Testing for Spring Boot · Live Webinar'
+header: 'Agentic Testing for Spring Boot · Live Webinar · 17.12.2026'
 footer: '![](../../shared/assets/logo.webp) Philip Riecks · [@rieckpil](https://x.com/rieckpil) · [PragmaTech GmbH](https://pragmatech.digital/)'
+style: |
+  .roof { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 0.2em; font-family: 'Architects Daughter', cursive; }
+  .roof .top { width: 92%; box-sizing: border-box; text-align: center; font-size: 1.3em; padding: 0.55em 0.8em; border: 3px solid var(--pt-heading); background: var(--pt-bg-1); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); transform: rotate(-0.4deg); position: relative; z-index: 1; }
+  .roof .top small { display: block; font-size: 0.6em; color: var(--pt-muted); }
+  .roof .pillars { display: flex; justify-content: space-between; width: 84%; gap: 24px; }
+  .roof .pillar { flex: 1; box-sizing: border-box; text-align: center; font-size: 1.05em; padding: 1.3em 0.6em 1.1em; border: 3px solid var(--pt-heading); border-top: none; background: var(--pt-bg-1); border-radius: 4px 4px 20px 14px / 4px 4px 14px 20px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); min-height: 190px; display: flex; flex-direction: column; justify-content: center; opacity: 0.45; }
+  .roof .pillar b { font-size: 1.7em; display: block; color: var(--pt-link); }
+  .roof .pillar small { display: block; font-size: 0.65em; color: var(--pt-muted); margin-top: 0.4em; }
+  .roof .pillar.on { opacity: 1; border-color: var(--pt-link); color: var(--pt-link); box-shadow: 0 0 0 4px rgba(14,165,233,0.18), 2px 3px 0 rgba(15,23,42,0.12); }
+  .roof .pillar.gone { visibility: hidden; }
+  .roof .floor { width: 100%; box-sizing: border-box; text-align: center; font-size: 0.9em; padding: 0.35em; border-top: 5px solid var(--pt-heading); margin-top: 0; color: var(--pt-muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+  .two .sketch { font-size: 1.05em; padding: 0.9em 0.8em; }
+  .two .sketch small { font-size: 0.65em; }
+  .bad { border-color: #dc2626 !important; color: #dc2626; }
+  .good { border-color: #16a34a !important; color: #16a34a; }
+  .big .sketch { font-size: 1.2em; padding: 0.7em 1em; }
 ---
 
-<!-- Webinar: 16:00 UTC, 45 min talk + 15 min Q&A, Zoom, live only. Menti: add code here -->
+<!--
+Webinar: Thu 17.12.2026, 16:00 UTC (17:00 Berlin), 45 min talk + 15 min Q&A, Zoom, live only.
+Script: business-development/sales/funnels/agentic-testing-webinar/script.md
+Offer rules: one sentence at the start, one block at minute 45, one reminder at the end.
+-->
+
 <!-- _paginate: false -->
 <!-- _header: '' -->
 <!-- _footer: '' -->
@@ -28,24 +50,13 @@ footer: '![](../../shared/assets/logo.webp) Philip Riecks · [@rieckpil](https:/
 
 ## Keep up with the code your agent writes
 
-Live Webinar · December 17, 2026
+Free live webinar · December 17, 2026
 
 <!--
 Notes:
-- Welcome.
--->
-
----
-
-## Participate During the Talk
-
-![bg right:36% h:420](../../shared/assets/agentic-testing-spring-boot/mentimeter-qr.png)
-
-Go to [menti.com](https://www.menti.com/) and enter the code **0000 0000**.
-
-<!--
-Notes:
-- Replace the QR image (shared/assets/agentic-testing-spring-boot/mentimeter-qr.png) and the code.
+- Welcome. 45 min talk, 15 min Q&A, no recording.
+- Say once, in one sentence: there is a small offer at the end.
+- Ask in chat: which agent do you use?
 -->
 
 ---
@@ -60,148 +71,373 @@ Notes:
 
 ---
 
-<!-- _class: light agenda -->
+<!-- _class: light statement reveal -->
 
-## Agenda
+# Which agent do you use?
 
-1. My agentic dev setup
-2. Fast feedback loops
-3. Green is not enough
-4. Guardrails and quick wins
+* Claude Code
+* Codex
+* GitHub Copilot
+* Cursor
 
 <!--
 Notes:
-- Structure follows the 3 reasons on the landing page, plus a wrap-up.
+- Ask in the Zoom chat. The ideas work for all of them. I use Claude Code.
 -->
 
 ---
 
 <!-- _class: light section -->
-<!-- header: 'Agentic Testing for Spring Boot · My setup' -->
 
-## 01 - My agentic dev setup
+## 01 - Why now
 
-# How I build Spring Boot with agents
+# Why tests matter more than ever
 
 ---
 
-## Early ideas: the setup
-
-- Claude Code as daily driver (ideas also work for Codex, Copilot, Cursor)
-- `CLAUDE.md` / `AGENTS.md`: build commands, test commands, conventions
-- Skills for recurring tasks (write a slice test, add a Testcontainers IT)
-- Hooks: run formatter and fast tests after each edit
-- Live demo idea: agent adds a feature to a small Spring Boot app
+<div class="flow big">
+  <div class="sketch accent">🤖 Agent<small>writes code in minutes</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch bad">👀 You<small>review is the new bottleneck</small></div>
+</div>
 
 <!--
 Notes:
-- Show the real setup, no slides-only theory.
-- TODO: pick the demo app (Book API from the-need-for-speed?).
+- The agent is fast. You cannot read all of it at that speed.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+<div class="flow big">
+  <div class="sketch good">✅ 40 tests<small>all green</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch">🚀 Deploy?<small>Friday, 4 PM</small></div>
+</div>
+
+* Would you click the button?
+
+<!--
+Notes:
+- Story: the agent writes 40 green tests. Pause. Let the chat answer.
 -->
 
 ---
 
 <!-- _class: light statement -->
 
-# The agent is only **as good as its feedback loop**
+# Tests are the **steering wheel** of your agent
+
+---
+
+<!-- _class: light -->
+<!-- header: 'Agentic Testing for Spring Boot · Agenda' -->
+
+<div class="roof">
+  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="pillars">
+    <div class="pillar on"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
+    <div class="pillar on"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
+    <div class="pillar on"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+  </div>
+  <div class="floor">your codebase</div>
+</div>
+
+<!--
+Notes:
+- The agent gives you the roof, the speed. Three pillars decide if it stays up.
+- This is our agenda: three pillars, three parts.
+-->
+
+---
+
+<!-- _class: light -->
+<!-- header: 'Agentic Testing for Spring Boot · Pillar 1' -->
+
+<div class="roof">
+  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="pillars">
+    <div class="pillar on"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
+    <div class="pillar"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
+    <div class="pillar"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+  </div>
+  <div class="floor">your codebase</div>
+</div>
 
 ---
 
 <!-- _class: light section -->
-<!-- header: 'Agentic Testing for Spring Boot · Speed' -->
 
-## 02 - Fast feedback loops
+## Pillar 1
 
-# A fast test suite is now non-negotiable
+# Green is not enough
+
+---
+
+<div class="two">
+  <div class="sketch bad">❌ <code>@SpringBootTest</code><small>for a utility class</small></div>
+  <div class="sketch bad">❌ Mock of the class under test<small>you test the mock</small></div>
+  <div class="sketch bad">❌ Assertions repeat the code<small>always green</small></div>
+  <div class="sketch good">✅ One behavior, one clear assertion<small>fails when the behavior breaks</small></div>
+</div>
+
+<!--
+Notes:
+- Show real bad examples from the demo next to one meaningful test.
+- TODO: pick the examples from the course demo folder.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Who tests the tests?
+
+<div class="flow big">
+  <div class="sketch accent">🧬 Mutation testing<small>break the code on purpose</small></div>
+  <div class="arrow">+</div>
+  <div class="sketch accent">🕵️ Reviewer agent<small>a second agent checks the tests</small></div>
+</div>
+
+* Surviving mutant = a test that proves nothing
+
+<!--
+Notes:
+- Demo idea: agent test is green, PIT shows surviving mutants, agent fixes the test.
+-->
+
+---
+
+<!-- _class: light -->
+<!-- header: 'Agentic Testing for Spring Boot · Pillar 2' -->
+
+<div class="roof">
+  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="pillars">
+    <div class="pillar"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
+    <div class="pillar on"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
+    <div class="pillar"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+  </div>
+  <div class="floor">your codebase</div>
+</div>
+
+---
+
+<!-- _class: light section -->
+
+## Pillar 2
+
+# Make one run cheap
+
+---
+
+<div class="flow big">
+  <div class="sketch">🔁 Agent runs tests<small>again</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch">🔁 and again<small>and again</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch bad">⏳ Slow build<small>x every loop</small></div>
+</div>
+
+<!--
+Notes:
+- Each slow build slows down each feedback loop of the agent.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Fast levers
+
+<div class="flow big">
+  <div class="sketch accent">🍰 Slices first<small>@WebMvcTest, @DataJpaTest</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">♻️ One context<small>per build</small></div>
+</div>
+
+* Many Spring contexts = context starvation
+
+<!--
+Notes:
+- Show a real before and after time from the demo.
+- Link: the-need-for-speed talk for the deep dive.
+-->
 
 ---
 
 <!-- _class: light metrics -->
 
-## Why speed matters more with agents
+## Before and after
 
-- **10x** more test runs per feature than a human
-- **N x slow build** = slow every loop iteration
-- **Tokens + time** burned while the agent waits
+- **TODO s** before
+- **TODO s** after
+- **TODO x** faster
 
 <!--
 Notes:
-- Replace placeholder numbers with real measurements from the demo.
+- Replace with real measurements from the demo project.
 -->
 
 ---
 
-## Early ideas: speed levers
+<!-- _class: light -->
+<!-- header: 'Agentic Testing for Spring Boot · Pillar 3' -->
 
-- Test slices (`@WebMvcTest`, `@DataJpaTest`) over `@SpringBootTest`
-- Spring TestContext caching: avoid `@MockitoBean` and `@DirtiesContext` explosions
-- Reuse Testcontainers (singleton pattern, `@ServiceConnection`)
-- Run only affected tests first, full suite later
-- Tell the agent in `CLAUDE.md` which command is the fast one
-
-<!--
-Notes:
-- Link to the-need-for-speed talk for the deep dive.
--->
+<div class="roof">
+  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="pillars">
+    <div class="pillar"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
+    <div class="pillar"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
+    <div class="pillar on"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+  </div>
+  <div class="floor">your codebase</div>
+</div>
 
 ---
 
 <!-- _class: light section -->
-<!-- header: 'Agentic Testing for Spring Boot · Quality' -->
 
-## 03 - Green is not enough
+## Pillar 3
 
-# Tests that only mirror the code
-
----
-
-<!-- _class: light quote -->
-
-> The agent wrote the code and the tests. Both can be wrong in the same way.
-
-Idea for the opening of this section
+# Short feedback cycles
 
 ---
 
-## Early ideas: what a comprehensive suite looks like
-
-- Agent tests often repeat the implementation (mock everything, assert the mock)
-- Check: does the test fail when the behavior breaks?
-- Mutation testing (PIT) as an objective check on agent tests
-- Right test at the right level: unit, slice, integration
-- Review checklist for agent-written tests
+<div class="two">
+  <div class="sketch">⚡ Fast tests<small>a property of the suite</small></div>
+  <div class="sketch accent">🎯 Short feedback cycle<small>a property of the workflow</small></div>
+</div>
 
 <!--
 Notes:
-- Demo idea: agent-written test is green, PIT shows surviving mutants, agent fixes it.
+- Fast tests make a run cheap. A short feedback cycle makes you use that run at the right moment.
+- Example: 20 s suite only on CI after the PR = fast, but long cycle.
+- Example: 5 min suite + hook that runs 3 affected tests in 4 s after each edit = short cycle.
 -->
 
 ---
 
+<!-- _class: light reveal -->
+
+## Local: a hook after each edit
+
+<div class="flow big">
+  <div class="sketch">✏️ Agent edits<small>a file</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">🪝 Hook<small>affected tests</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch good">4 s<small>result</small></div>
+</div>
+
+* Seconds, not minutes
+
+---
+
+<!-- _class: light reveal -->
+
+## CI: same command, fail fast
+
+<div class="flow big">
+  <div class="sketch">🔀 Pull request</div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">⚙️ Parallel + cached</div>
+  <div class="arrow">→</div>
+  <div class="sketch good">📋 Agent reads the failure</div>
+</div>
+
+* Same command as local
+
+---
+
 <!-- _class: light section -->
-<!-- header: 'Agentic Testing for Spring Boot · Guardrails' -->
+<!-- header: 'Agentic Testing for Spring Boot · Together' -->
 
-## 04 - Guardrails and quick wins
+## 04 - Put it together
 
-# Ship with confidence
-
----
-
-## Early ideas: guardrails
-
-- Architecture tests (ArchUnit) as rules the agent cannot ignore
-- Coverage and mutation thresholds in the build
-- Separate agent roles: one writes code, another reviews tests
-- Human review stays: focus on test intent, not syntax
+# My real setup
 
 ---
 
-## Takeaways
+<div class="flow big">
+  <div class="sketch accent">📄 CLAUDE.md / AGENTS.md<small>the rules</small></div>
+  <div class="arrow">+</div>
+  <div class="sketch accent">🧩 One skill<small>the glue</small></div>
+  <div class="arrow">+</div>
+  <div class="sketch accent">🪝 Hook<small>the feedback</small></div>
+</div>
 
-1. Show the agent how to run fast tests
-2. Keep the suite fast, the agent runs it all day
-3. Do not trust green: verify test quality
-4. Add guardrails to the build, not only to the prompt
+<!--
+Notes:
+- Works with Claude Code, Codex, Copilot and Cursor.
+- Live demo or screen share of the real setup.
+- Course reference for examples: agentic-testing-for-spring-boot-course (demo, spring-boot-testing-skills).
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Do this on Monday
+
+1. Run the suite, measure the time
+2. Tell the agent the fast command
+3. Add a hook for affected tests
+4. Run mutation testing on one module
+5. Add a reviewer agent for tests
+
+<!--
+Notes:
+- Free takeaway: the checklist or the skill blueprint.
+-->
+
+---
+
+<!-- _class: light -->
+<!-- header: 'Agentic Testing for Spring Boot · Wrap-up' -->
+
+<div class="roof">
+  <div class="top">🏠 Agentic development<small>the speed your agent gives you</small></div>
+  <div class="pillars">
+    <div class="pillar on"><b>1</b>Trustworthy tests<small>Can I believe green?</small></div>
+    <div class="pillar on"><b>2</b>Fast tests<small>Is one run cheap?</small></div>
+    <div class="pillar gone"><b>3</b>Short feedback<small>Do I learn it now?</small></div>
+  </div>
+  <div class="floor">your codebase</div>
+</div>
+
+<!--
+Notes:
+- A roof with one pillar removed.
+- Ask: which pillar is the weakest in your project? Answer in the chat.
+-->
+
+---
+
+<!-- _class: light statement -->
+<!-- _header: '' -->
+
+# The agent gives you speed. The **three pillars** keep the roof up.
+
+---
+
+<!-- _class: light -->
+
+## Next step (optional)
+
+<div class="flow big">
+  <div class="sketch accent">🎓 Course<small>skills + full walkthrough</small></div>
+  <div class="arrow">+</div>
+  <div class="sketch accent">📞 1h call<small>about your project</small></div>
+</div>
+
+<!--
+Notes:
+- Calm block, 2-3 minutes. 30% off for 24 hours, say the end time in UTC and Berlin time.
+- Say who it is not for. 60-day money-back guarantee. Say both prices after the discount.
+- Put the link in the chat. If today was enough, that is fine too.
+-->
 
 ---
 
