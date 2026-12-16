@@ -19,11 +19,12 @@ style: |
   .roof .pillar.gone { visibility: hidden; }
   .roof .floor { width: 100%; box-sizing: border-box; text-align: center; font-size: 0.9em; padding: 0.35em; border-top: 5px solid var(--pt-heading); margin-top: 0; color: var(--pt-muted); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
-  .two .sketch { font-size: 1.05em; padding: 0.9em 0.8em; }
+  .two .sketch { font-size: 1.4em; padding: 0.9em 0.8em; }
   .two .sketch small { font-size: 0.65em; }
   .bad { border-color: #dc2626 !important; color: #dc2626; }
   .good { border-color: #16a34a !important; color: #16a34a; }
-  .big .sketch { font-size: 1.2em; padding: 0.7em 1em; }
+  .big .sketch { font-size: 1.3em; padding: 0.7em 0.8em; }
+  .flow.big { gap: 12px; flex-wrap: nowrap; }
 ---
 
 <!--
@@ -89,7 +90,7 @@ Notes:
 
 <!-- _class: light section -->
 
-## 01 - Why now
+## Why now
 
 # Why tests matter more than ever
 
@@ -342,9 +343,9 @@ Notes:
 <div class="flow big">
   <div class="sketch">🔀 Pull request</div>
   <div class="arrow">→</div>
-  <div class="sketch accent">⚙️ Parallel + cached</div>
+  <div class="sketch accent">⚙️ Parallel, cached</div>
   <div class="arrow">→</div>
-  <div class="sketch good">📋 Agent reads the failure</div>
+  <div class="sketch good">📋 Agent reads failure</div>
 </div>
 
 * Same command as local
@@ -354,7 +355,7 @@ Notes:
 <!-- _class: light section -->
 <!-- header: 'Agentic Testing for Spring Boot · Together' -->
 
-## 04 - Put it together
+## Put it together
 
 # My real setup
 
