@@ -524,6 +524,21 @@ Notes:
 
 ---
 
+<!-- _class: light quote -->
+
+> I've applied them across **5 repositories** with different Java and Spring Boot versions, and the results were very good in all of them.
+
+Early course feedback
+
+<!--
+Notes:
+- Real feedback from an early course reader. Do not oversell, read it calmly.
+- More from the same message: the skills held up consistently across very different codebases (this impressed them most), and they walked peers at their company through the skills, with very positive feedback.
+- TODO: ask the sender before naming the employer (Itau) or the person on a slide. Until then keep it anonymous.
+-->
+
+---
+
 <!-- _class: light -->
 
 ## Next step (optional)
