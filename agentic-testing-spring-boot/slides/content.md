@@ -312,6 +312,39 @@ Notes:
 ---
 
 <!-- _class: light -->
+
+## Comprehensive: spot the breaking API change
+
+![center h:330](../../shared/assets/agentic-testing-spring-boot/oasdiff-changelog.png)
+
+**oasdiff** compares the OpenAPI spec on `main` with the spec of your pull request: a readable changelog right in the PR.
+
+<!--
+Notes:
+- Story: the agent renames one DTO field (email -> emailAddress). Code compiles, the tests are green because the agent updated them too, 40 changed files. Would you spot it in the review?
+- The OpenAPI spec is generated from the code, so every API change shows up there.
+- oasdiff changelog main.yaml pr.yaml -f html. The red icon marks the breaking change.
+-->
+
+---
+
+<!-- _class: light -->
+
+## Comprehensive: a check that turns red
+
+![center h:330](../../shared/assets/agentic-testing-spring-boot/oasdiff-breaking.png)
+
+`oasdiff breaking --fail-on ERR` fails the build on a breaking change. One limit: it shows **what** changed, not **who** it breaks. Pair it with **consumer-driven contracts**.
+
+<!--
+Notes:
+- The diff shows the change, the contracts name the consumer that relies on it.
+- Both screenshots are real oasdiff 1.42.0 output for a renamed DTO field.
+-->
+
+---
+
+<!-- _class: light -->
 <!-- header: 'Agentic Testing for Spring Boot · Pillar 2' -->
 
 <div class="roof">
@@ -524,6 +557,18 @@ Notes:
 
 ---
 
+<!-- _class: light statement -->
+
+# Your life insurance for agentic development: the **Fast Feedback Engine**
+
+<!--
+Notes:
+- From pragmatech.digital: "a fast and comprehensive safety net, inside your code and your pipeline." North star: confidence in every commit.
+- When AI generates code by the bucket, the bottleneck moves from writing it to verifying it.
+-->
+
+---
+
 <!-- _class: light quote -->
 
 > I've applied them across **5 repositories** with different Java and Spring Boot versions, and the results were very good in all of them.
@@ -546,7 +591,7 @@ Notes:
 <div class="flow big">
   <div class="sketch accent">🎓 Course<small>skills + full walkthrough</small></div>
   <div class="arrow">+</div>
-  <div class="sketch accent">📞 1h call<small>about your project</small></div>
+  <div class="sketch accent">🔧 Feedback Engine Inspection<small>free, we find at least one improvement in the first call</small></div>
 </div>
 
 <!--
