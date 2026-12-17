@@ -206,9 +206,9 @@ Notes:
 <div class="roof">
   <div class="top">The Fast Feedback Engine<small>that powers agentic development</small></div>
   <div class="pillars">
-    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
-    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
-    <div class="pillar on"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can we trust a green build?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Do we wait minutes or can we have a coffee break?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>3</b>Short feedback<small>How close is the feedback loop?</small></span></div>
   </div>
   <div class="floor">your codebase</div>
 </div>
@@ -229,7 +229,7 @@ Notes:
 
 # Trustworthy Tests
 
-Can I believe green?
+Can we trust a green build?
 
 ---
 
@@ -533,13 +533,13 @@ Notes:
 
 <!-- _class: light section -->
 
-![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-2.jpg)
+![bg right:33%](../../shared/assets/agentic-testing-spring-boot/stopwatch.jpg)
 
 ## Pillar 2
 
 # Fast Tests
 
-Is one run cheap?
+Do we wait minutes or can we have a coffee break?
 
 ---
 
@@ -686,11 +686,13 @@ Notes:
 
 <!-- _class: light section -->
 
-![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-4.jpg)
+![bg right:33%](../../shared/assets/agentic-testing-spring-boot/loop.jpg)
 
 ## Pillar 3
 
-# Short feedback cycles
+# Short Feedback
+
+How close is the feedback loop?
 
 ---
 
@@ -710,44 +712,12 @@ Notes:
 
 <!-- _class: light reveal -->
 
-## Local: a hook after each edit
-
-<div class="flow big">
-  <div class="sketch">✏️ Agent edits<small>a file</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch accent">🪝 Hook<small>affected tests</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch good">4 s<small>result</small></div>
-</div>
-
-* Seconds, not minutes
-
----
-
-<!-- _class: light reveal -->
-
-## CI: same command, fail fast
-
-<div class="flow big">
-  <div class="sketch">🔀 Pull request</div>
-  <div class="arrow">→</div>
-  <div class="sketch accent">⚙️ Parallel, cached</div>
-  <div class="arrow">→</div>
-  <div class="sketch good">📋 Agent reads failure</div>
-</div>
-
-* Same command as local
-
----
-
-<!-- _class: light reveal -->
-
-## Local: one environment per agent session
+## Agentic dev setup: one environment per session
 
 <div class="flow big">
   <div class="sketch">🌳 Worktree<small>own code</small></div>
   <div class="arrow">→</div>
-  <div class="sketch accent">🐳 Docker Compose<small>own app, DB, ports</small></div>
+  <div class="sketch accent">🐳 Docker Compose<small>PetClinic, DB, ports</small></div>
   <div class="arrow">→</div>
   <div class="sketch good">🪝 Hook starts it<small>no port clashes</small></div>
 </div>
@@ -810,17 +780,17 @@ Notes:
 
 <!-- _class: light reveal -->
 
-## Local: the agent checks the real app
+## Spring PetClinic: the agent checks the real app
 
 <div class="flow big">
-  <div class="sketch">🤖 Agent<small>changes the code</small></div>
+  <div class="sketch">🤖 Agent<small>adds a new feature</small></div>
   <div class="arrow">→</div>
-  <div class="sketch accent">🎭 Playwright MCP<small>clicks through the UI</small></div>
+  <div class="sketch accent">🎭 Playwright MCP<small>find owner, add pet, check the list</small></div>
   <div class="arrow">→</div>
-  <div class="sketch good">🐳 Its own environment<small>real running system</small></div>
+  <div class="sketch good">☕ PetClinic :8001<small>its own running system</small></div>
 </div>
 
-* Not only green tests: the agent sees the feature work
+* Not only green tests: the agent sees the feature work in the real UI
 
 <!--
 Notes:
@@ -838,7 +808,7 @@ section > ul { display: flex; justify-content: space-around; align-items: flex-s
 section > ul > li { width: 29%; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; color: var(--pt-link); }
 section > ul > li::marker { content: none; }
 section > ul > li::before { content: ''; display: block; height: 20px; margin: 0 -14px; border: 3px solid var(--pt-link); background: var(--pt-bg-1); border-radius: 6px 6px 2px 2px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); }
-section > ul > li .plate { position: relative; box-sizing: border-box; min-height: 118px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0.4em; font-family: 'Architects Daughter', cursive; font-size: 0.95em; border-left: 3px solid var(--pt-link); border-right: 3px solid var(--pt-link); background: repeating-linear-gradient(90deg, var(--pt-bg-1) 0 15px, rgba(15,23,42,0.12) 15px 19px); box-shadow: 0 0 22px rgba(14,165,233,0.35); }
+section > ul > li .plate { position: relative; box-sizing: border-box; height: 160px; justify-content: flex-start; padding-top: 0.6em; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.4em; font-family: 'Architects Daughter', cursive; font-size: 0.95em; border-left: 3px solid var(--pt-link); border-right: 3px solid var(--pt-link); background: repeating-linear-gradient(90deg, var(--pt-bg-1) 0 15px, rgba(15,23,42,0.12) 15px 19px); box-shadow: 0 0 22px rgba(14,165,233,0.35); }
 section > ul > li .plate::after { content: ''; position: absolute; left: -14px; right: -14px; bottom: -23px; height: 20px; border: 3px solid var(--pt-link); background: var(--pt-bg-1); border-radius: 2px 2px 6px 6px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); }
 section > ul > li .plate > * { background: var(--pt-bg-1); padding: 0 0.35em; }
 section > ul > li .plate b { font-size: 1.6em; display: block; }
@@ -851,18 +821,18 @@ section > ul > li > ul li { margin: 0.35em 0; }
   <div class="top">Agentic development<small>the speed your agent gives you</small></div>
 </div>
 
-* <span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span>
+* <span class="plate"><b>1</b>Trustworthy tests<small>Can we trust a green build?</small></span>
   - Skills teach the agent how to test
   - oasdiff guards your API
   - Mutation testing on the new code
-* <span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span>
+* <span class="plate"><b>2</b>Fast tests<small>Do we wait minutes or can we have a coffee break?</small></span>
   - Parallel tests, also for integration tests
   - Testcontainers managed properly
   - Context caching, guarded with the Profiler
-* <span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span>
-  - A hook runs the affected tests after each edit
-  - Same command in CI, fail fast
-  - Own environment per session, UI checks with Playwright
+* <span class="plate"><b>3</b>Short feedback<small>How close is the feedback loop?</small></span>
+  - Own environment per session: worktree plus Compose slot
+  - Spring PetClinic as the running example
+  - Playwright MCP: the agent checks the real UI
 
 <!--
 Notes:
@@ -876,13 +846,15 @@ Notes:
 
 <!-- _class: light -->
 
-![bg right:55% fit](../../shared/assets/agentic-testing-spring-boot/course-social-preview.png)
+<style scoped>
+h2 { text-align: center; font-size: 1.2em; margin-bottom: 0.5em; }
+h2::after { display: none; }
+section > p > img { display: block; margin: 0 auto; max-height: 470px; width: auto; border-radius: 10px; box-shadow: 3px 5px 0 rgba(15, 23, 42, 0.18); }
+</style>
 
-## The course
+## Years of Experience Compacted for Agentic Development & Testing
 
-* **3 hours** of video content
-* My **best practices**, in detail
-* The core: the **Skill Library**
+![](../../shared/assets/agentic-testing-spring-boot/course-social-preview.png)
 
 <!--
 Notes:
@@ -932,6 +904,8 @@ Notes:
 <style scoped>
 .offer { display: flex; align-items: stretch; gap: 14px; margin-top: 0.5em; }
 .offer .card { flex: 1; padding: 0.5em 0.8em 0.6em; text-align: center; background: #fff; border: 3px solid var(--pt-link); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.14); font-family: 'Architects Daughter', cursive; }
+.offer .card { position: relative; }
+.offer .free { position: absolute; top: -14px; right: -12px; padding: 0.1em 0.7em; font-size: 1.1em; color: #fff; background: #16a34a; border-radius: 999px; transform: rotate(6deg); box-shadow: 2px 3px 0 rgba(15, 23, 42, 0.2); }
 .offer .card:nth-child(3) { border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px; }
 .offer .big { font-size: 3.2em; line-height: 1.05; color: var(--pt-link); }
 .offer .what { font-size: 1.3em; color: var(--pt-heading); }
@@ -943,12 +917,12 @@ Notes:
 .guar { margin-top: 0.7em; padding: 0.4em; text-align: center; font-family: 'Architects Daughter', cursive; font-size: 1.3em; color: #fff; background: #16a34a; border-radius: 12px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.18); }
 </style>
 
-## Webinar offer: the next 24 hours
+## Webinar offer for the next 24 hours
 
 <div class="offer">
   <div class="card"><div class="big">30% off</div><div class="what">the course</div><small>Course or Bundle Edition</small></div>
   <div class="plus">+</div>
-  <div class="card"><div class="big">1 hour</div><div class="what">1:1 Consulting Call</div><small>live video call with me</small></div>
+  <div class="card"><span class="free">FREE</span><div class="big">1 hour</div><div class="what">1:1 Consulting Call</div><small>live video call with me</small></div>
 </div>
 
 <span class="chat">👉 Link in the chat</span>
