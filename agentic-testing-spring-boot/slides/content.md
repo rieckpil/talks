@@ -139,24 +139,8 @@ Notes:
 ### About Philip
 
 - Software Engineer from Herzogenaurach (HQ of adidas & Puma), Germany 🍻
-- Blogging for **8+ years** about testing Java and Spring Boot applications, plus content creation 🍃
+- Consulting & blogging for **8+ years** about testing Java and Spring Boot applications 🍃
 - Founder of [PragmaTech GmbH](https://pragmatech.digital/) - **Enabling Developers to Frequently Deliver** Software with **More Confidence**
-
----
-
-<!-- _class: light statement reveal -->
-
-# Which agent do you use?
-
-* Claude Code
-* Codex
-* GitHub Copilot
-* Cursor
-
-<!--
-Notes:
-- Ask in the Zoom chat. The ideas work for all of them. I use Claude Code.
--->
 
 ---
 
@@ -191,71 +175,22 @@ Notes:
 
 ---
 
-<!-- _class: light -->
+<!-- _class: dark -->
 
 <style scoped>
-@keyframes chipGood {
-  0% { transform: translateX(0); opacity: 0; background: #38bdf8; }
-  5% { opacity: 1; }
-  80% { transform: translateX(830px); opacity: 1; background: #38bdf8; }
-  88% { transform: translateX(830px); opacity: 1; background: #16a34a; }
-  96% { transform: translateX(830px); opacity: 0; background: #16a34a; }
-  100% { transform: translateX(0); opacity: 0; }
-}
-@keyframes chipBad {
-  0% { transform: translateX(0); opacity: 0; background: #38bdf8; }
-  5% { opacity: 1; }
-  45% { transform: translateX(445px); opacity: 1; background: #38bdf8; }
-  52% { transform: translateX(445px); opacity: 1; background: #dc2626; }
-  62% { transform: translateX(445px); opacity: 1; background: #dc2626; }
-  92% { transform: translateX(0); opacity: 1; background: #dc2626; }
-  98% { transform: translateX(0); opacity: 0; background: #dc2626; }
-  100% { transform: translateX(0); opacity: 0; }
-}
-@keyframes reason { 0%, 48% { opacity: 0; } 54%, 64% { opacity: 1; } 72%, 100% { opacity: 0; } }
-@keyframes glow { 0%, 100% { box-shadow: 3px 4px 0 rgba(15,23,42,0.14); } 50% { box-shadow: 0 0 24px rgba(14,165,233,0.55); } }
-.engine { position: relative; width: 1120px; height: 250px; margin: 0.6em 0 0; font-family: 'Architects Daughter', cursive; }
-.engine .track { position: absolute; left: 130px; right: 140px; top: 124px; height: 4px; background: var(--pt-muted); opacity: 0.35; }
-.engine .box { position: absolute; top: 80px; height: 90px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.05em; line-height: 1.1;
-  background: #fff; border: 3px solid var(--pt-link); color: var(--pt-link); border-radius: 12px; box-shadow: 3px 4px 0 rgba(15,23,42,0.14); z-index: 1; }
-.engine .box small { font-size: 0.62em; color: var(--pt-muted); margin-top: 0.2em; }
-.engine .src { left: 0; width: 130px; border-color: var(--pt-heading); color: var(--pt-heading); }
-.engine .chk { width: 160px; animation: glow 3s ease-in-out infinite; }
-.engine .c1 { left: 190px; }
-.engine .c2 { left: 385px; animation-delay: 0.5s; }
-.engine .c3 { left: 580px; animation-delay: 1s; }
-.engine .c4 { left: 775px; animation-delay: 1.5s; }
-.engine .prod { left: 980px; width: 140px; border-color: #16a34a; color: #16a34a; }
-.engine .chip { position: absolute; left: 140px; width: 150px; height: 26px; line-height: 26px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fff; border-radius: 13px; z-index: 3; opacity: 0; box-shadow: 0 2px 6px rgba(15,23,42,0.3); }
-.engine .chip.good { top: 40px; animation: chipGood 12s linear infinite; }
-.engine .chip.bad { top: 188px; animation: chipBad 12s linear infinite 6s; }
-.engine .why { position: absolute; left: 560px; top: 218px; width: 200px; white-space: nowrap; text-align: center; color: #dc2626; font-size: 1.05em; opacity: 0; animation: reason 12s linear infinite 6s; }
-.legend { display: flex; gap: 2em; margin-top: 0.4em; font-size: 0.95em; }
-.legend .g { color: #16a34a; font-weight: 600; }
-.legend .r { color: #dc2626; font-weight: 600; }
+h1 { font-size: 1.75em; line-height: 1.12; }
+p { font-size: 1em; }
 </style>
 
-## The goal: a **Fast Feedback Engine**
+![bg right:55% fit](../../shared/assets/agentic-testing-spring-boot/fast-feedback-engine.gif)
 
-<div class="engine">
-  <div class="track"></div>
-  <div class="box src">👩‍💻 + 🤖<small>developers and agents</small></div>
-  <div class="box chk c1">Local verification</div>
-  <div class="box chk c2">Tests</div>
-  <div class="box chk c3">Regression</div>
-  <div class="box chk c4">Standards</div>
-  <div class="box prod">🚀 Production</div>
-  <div class="chip good">feat: payment retry</div>
-  <div class="chip bad">feat: discount rules</div>
-  <div class="why">regression found</div>
-</div>
-
-<div class="legend"><span class="g">Good change: straight to production</span><span class="r">Failing change: back to its author, with the reason</span></div>
+# Your Life Insurance for Agentic Development: **The Fast Feedback Engine.**
 
 <!--
 Notes:
-- Same idea as the Fast Feedback Engine animation on pragmatech.digital: changes from developers and agents run through local verification, tests, regression and standards.
-- The animation only runs in the HTML view. In the PDF you see the static layout.
+- Same hero and animation as on pragmatech.digital: features from your team and its AI agents (Claude Code, Codex, Copilot) run through the Fast Feedback Engine: local verification, tests, regression and standards.
+- A good change goes to production. A failing change goes back to its author with the reason.
+- The animation is a looping GIF recorded from the website. It runs in the HTML view. In the PDF you see the first frame.
 - North star: confidence in every commit.
 -->
 
@@ -269,7 +204,7 @@ Notes:
 </style>
 
 <div class="roof">
-  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
+  <div class="top">The Fast Feedback Engine<small>that powers agentic development</small></div>
   <div class="pillars">
     <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
     <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
@@ -283,20 +218,6 @@ Notes:
 - The agent gives you the roof, the speed. Three pillars decide if it stays up.
 - This is our agenda: three pillars, three parts.
 -->
-
----
-
-<!-- _class: light -->
-
-<div class="roof">
-  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
-  <div class="pillars">
-    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
-    <div class="pillar"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
-    <div class="pillar"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
-  </div>
-  <div class="floor">your codebase</div>
-</div>
 
 ---
 
