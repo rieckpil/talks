@@ -24,6 +24,7 @@ style: |
   .roof .pillar.on { opacity: 1; color: var(--pt-link); }
   .roof .pillar.on::before, .roof .pillar.on::after, .roof .pillar.on .plate { border-color: var(--pt-link); }
   .roof .pillar.on .plate { box-shadow: 0 0 22px rgba(14,165,233,0.35); }
+  @media print { .roof .pillar.on .plate, section > ul > li .plate { box-shadow: none !important; } }
   .roof .pillar.gone { visibility: hidden; }
   .roof .floor { width: 100%; box-sizing: border-box; text-align: center; font-size: 0.9em; padding: 0.3em; border-top: 5px solid var(--pt-heading); margin-top: 0; color: var(--pt-muted); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
@@ -118,13 +119,13 @@ Notes:
 
 ![bg right:36% h:420](../../shared/assets/agentic-testing-spring-boot/mentimeter-qr.png)
 
-Go to [menti.com](https://www.menti.com/) and enter the code **0000 0000**.
+Go to [menti.com](https://www.menti.com/) and enter the code **5187 7181**.
 
 Please answer **anonymously**. I show the results in a few minutes.
 
 <!--
 Notes:
-- TODO: create the Menti poll, replace the QR image (shared/assets/agentic-testing-spring-boot/mentimeter-qr.png) and the code.
+- Menti code 5187 7181, QR image: shared/assets/agentic-testing-spring-boot/mentimeter-qr.png.
 - Poll ideas (keep it to 3 questions):
   1. Which agent do you use? (Claude Code, Codex, Copilot, Cursor, none)
   2. How much do you trust the tests your agent writes? (scale 1-5)
@@ -144,32 +145,44 @@ Notes:
 
 ---
 
-<!-- _class: light -->
+<!-- _class: light section -->
+<!-- _paginate: false -->
+
+![bg right:33%](../../shared/assets/why-test-software.jpg)
+
+# Why Test Software?
+
+<!--
+Notes:
+- Same opener as in my other talks. One sentence: with coding agents this question gets more important, not less.
+-->
+
+---
+
+<!-- _class: light reveal -->
 
 <style scoped>
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 0.9em; }
-.card { box-sizing: border-box; padding: 0.8em 0.6em; text-align: center; min-height: 9.2em; display: flex; flex-direction: column; justify-content: center; gap: 0.2em;
-  border: 3px solid #dc2626; background: rgba(220, 38, 38, 0.06); border-radius: 14px 14px 14px 14px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.12); }
-.card .icon { font-size: 2em; line-height: 1.1; }
-.card b { font-family: 'Architects Daughter', cursive; font-size: 1.35em; color: #dc2626; font-weight: 400; line-height: 1.1; }
-.card small { font-size: 0.72em; color: var(--pt-muted); }
-.result { margin-top: 1em; padding: 0.7em 1em; text-align: center; font-family: 'Architects Daughter', cursive; font-size: 1.5em; color: #fff; background: #dc2626; border-radius: 12px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.18); }
+ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 0.9em 0 0; padding: 0; list-style: none; }
+ul > li { margin: 0; padding: 0.8em 0.6em; box-sizing: border-box; text-align: center; min-height: 9.2em; display: flex; flex-direction: column; justify-content: center; gap: 0.2em; font-size: 1em;
+  border: 3px solid #dc2626; background: rgba(220, 38, 38, 0.06); border-radius: 14px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.12); }
+ul > li::before, ul > li::marker { content: none; }
+ul > li .icon { font-size: 2em; line-height: 1.1; }
+ul > li b { font-family: 'Architects Daughter', cursive; font-size: 1.45em; line-height: 1.1; color: #dc2626; font-weight: 400; }
+ul > li small { font-size: 0.72em; color: var(--pt-muted); }
+ul > li:last-child { grid-column: 1 / -1; min-height: 0; margin-top: 0.4em; padding: 0.7em 1em; font-family: 'Architects Daughter', cursive; font-size: 1.5em; color: #fff; background: #dc2626; border-radius: 12px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.18); }
 </style>
 
 ## The status quo today
 
-<div class="cards">
-  <div class="card"><span class="icon">🤖</span><b>Everyone uses coding agents</b><small>all day, in every team</small></div>
-  <div class="card"><span class="icon">🔀</span><b>Many things in parallel</b><small>several sessions at once</small></div>
-  <div class="card"><span class="icon">🧠</span><b>Many context switches</b><small>review, prompt, review, prompt</small></div>
-  <div class="card"><span class="icon">🐢</span><b>Slow feedback</b><small>builds, tests, CI, review</small></div>
-</div>
-
-<div class="result">😬 Shaky confidence in every deployment</div>
+* <span class="icon">🤖</span><b>Everyone uses coding agents</b><small>all day, in every team</small>
+* <span class="icon">🔀</span><b>Many things in parallel</b><small>several sessions at once</small>
+* <span class="icon">🧠</span><b>Many context switches</b><small>review, prompt, review, prompt</small>
+* <span class="icon">🐢</span><b>Slow feedback</b><small>builds, tests, CI, review</small>
+* <span>😬 Shaky confidence in every deployment</span>
 
 <!--
 Notes:
-- Same red-box idea as the status quo section on pragmatech.digital.
+- Same red-box idea as the status quo section on pragmatech.digital. Five clicks: four boxes, then the big red result box.
 - Everyone uses coding agents, works on several things at once, switches context all the time, and waits on slow feedback. The result: nobody feels safe when deploying.
 -->
 
@@ -607,8 +620,6 @@ Notes:
   <div class="sketch good">✅ Doable<small>when you know how to set it up</small></div>
 </div>
 
-* Unique data per test and isolated shared resources make it work
-
 <!--
 Notes:
 - Hard for integration tests: data setup (fixed IDs, shared tables, cleanup between tests) and resource sharing (one DB, one Testcontainer, fixed ports).
@@ -655,6 +666,126 @@ Notes:
 - Spring caches the ApplicationContext across test classes. The key is the merged configuration of the test.
 - Same configuration: instant reuse. One difference (a @MockitoBean, a property, @DirtiesContext): a new context, often 5 to 30 seconds.
 - Agents create such differences all the time without noticing. Next: how to see and guard it.
+-->
+
+---
+
+<!-- _class: light -->
+
+<style scoped>
+pre .highlighted-line > * { background-color: rgba(255, 214, 0, 0.75); }
+pre { font-size: 0.62em; }
+</style>
+
+## What happens when a test starts a Spring context
+
+```text {15}
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+14:55:37.602 INFO  BookApiIT : Starting BookApiIT using Java 25.0.2
+14:55:37.931 INFO  RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories
+14:55:38.218 INFO  TomcatWebServer : Tomcat initialized with port 0 (http)
+14:55:38.385 INFO  org.hibernate.orm.core : HHH000001: Hibernate ORM core version 7.4.5.Final
+14:55:39.060 INFO  LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory
+14:55:39.523 INFO  BookApiIT : Started BookApiIT in 2.034 seconds
+```
+
+<!--
+Notes:
+- A @SpringBootTest starts the whole application: banner, Spring Data, Tomcat, Hibernate, JPA, beans. This is the log of one test class (from the need-for-speed talk).
+- Here it takes about 2 seconds. Real projects take 5 to 30 seconds.
+- Question for the room: what if every test class does this again?
+-->
+
+---
+
+<!-- _class: light -->
+
+## Why it matters: build time grows linearly
+
+![center w:1000](../../shared/assets/the-need-for-speed/linear-build-time.png)
+
+<!--
+Notes:
+- Without reuse, every test class with its own setup pays the context start again. The build time grows with the number of test classes.
+- A context start takes 2 to 30 seconds. 50 classes = 50 starts. The agent waits on every run.
+- Chart from the need-for-speed talk: illustrative.
+-->
+
+---
+
+<!-- _class: light reveal boxes boxes3 -->
+
+## How Spring caches your context
+
+* <span class="icon">🧪</span>Step 1: a test needs a context<small>@SpringBootTest</small>
+* <span class="icon">🔑</span>Step 2: Spring builds a cache key<small>profiles, mocks, properties, config classes</small>
+* <span class="icon">🎯</span>Step 3: look up the key<small>hit: reuse the hot context. miss: start a new one</small>
+
+<!--
+Notes:
+- Spring does not compare test classes. It compares the merged configuration (MergedContextConfiguration). That is the cache key.
+- Everything in the configuration is part of the key: active profiles, @MockitoBean and @MockitoSpyBean, properties, @Import, @TestConfiguration, web environment.
+- Same key: cache hit, the test starts in milliseconds. Different key: cache miss, a new context start.
+-->
+
+---
+
+<!-- _class: light reveal boxes boxes3 -->
+
+## Same key: reuse. Different key: new context
+
+* <span class="icon">🧪</span>Test A: @SpringBootTest<small>key 1: miss, context starts (slow)</small>
+* <span class="icon">⚡</span>Test B: same configuration<small>key 1: hit, context reused (instant)</small>
+* <span class="icon">🐢</span>Test C: adds a @MockitoBean<small>key 2: miss, one more context start</small>
+
+<!--
+Notes:
+- Walk through three test classes. A starts the first context and Spring stores it under its key.
+- B has the same configuration, so the same key: Spring hands over the hot context. No startup.
+- C looks almost the same, but one @MockitoBean changes the merged configuration. New key, new context, and the cache now holds two contexts.
+- Next: the usual suspects that change the key.
+-->
+
+---
+
+<!-- _class: light -->
+
+## The goal: steady build times
+
+![center w:1000](../../shared/assets/the-need-for-speed/linear-build-time-cached.png)
+
+<!--
+Notes:
+- With context caching you pay the startup once and reuse the context. The build time stays almost flat while the test suite grows.
+- This only works as long as the tests share the same configuration. Next: what breaks it.
+- Chart from the need-for-speed talk: illustrative.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Context killers: anything that changes the cache key
+
+* `@MockitoBean` or `@MockitoSpyBean` on single test classes
+* `@TestPropertySource` or `@DynamicPropertySource` per class
+* Different `@ActiveProfiles`, `@Import` or `@TestConfiguration`
+* Different `webEnvironment` (`MOCK` vs. `RANDOM_PORT`)
+* `@DirtiesContext`: the final boss, it removes the context from the cache
+
+<!--
+Notes:
+- Each item changes the merged configuration, so the next test misses the cache and starts a new context.
+- A few are fine on purpose. The problem is the accidental variety nobody reviews, and agents create it all the time.
+- Fix in the skill: one shared base class with the same configuration for all integration tests. The test-setup-review skill flags these killers.
 -->
 
 ---
@@ -818,7 +949,7 @@ section > ul > li > ul li { margin: 0.35em 0; }
 </style>
 
 <div class="roof">
-  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
+  <div class="top">The Fast Feedback Engine<small>that powers agentic development</small></div>
 </div>
 
 * <span class="plate"><b>1</b>Trustworthy tests<small>Can we trust a green build?</small></span>
@@ -828,7 +959,7 @@ section > ul > li > ul li { margin: 0.35em 0; }
 * <span class="plate"><b>2</b>Fast tests<small>Do we wait minutes or can we have a coffee break?</small></span>
   - Parallel tests, also for integration tests
   - Testcontainers managed properly
-  - Context caching, guarded with the Profiler
+  - Context caching, guarded with the Spring Test Profiler
 * <span class="plate"><b>3</b>Short feedback<small>How close is the feedback loop?</small></span>
   - Own environment per session: worktree plus Compose slot
   - Spring PetClinic as the running example
@@ -968,7 +1099,7 @@ Notes:
 
 # Thank you!
 
-Now it's time for **Q&A**.
+Now it's time for **Q&A**. Please use the **Zoom chat** to ask questions.
 
 You'll receive an email from me with the slides soon.
 
