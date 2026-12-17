@@ -91,14 +91,6 @@ Notes:
 
 ---
 
-<!-- _paginate: false -->
-<!-- _header: '' -->
-<!-- _footer: '' -->
-
-![bg](../../shared/assets/agentic-testing-spring-boot/banner.jpg)
-
----
-
 <!-- _class: light title -->
 <!-- _paginate: false -->
 <!-- _header: '' -->
@@ -109,7 +101,7 @@ Notes:
 
 ## Keep up with the code your agent writes
 
-Free live webinar · December 17, 2026
+Live webinar · December 17, 2026
 
 <!--
 Notes:
@@ -755,7 +747,9 @@ Notes:
 
 ## Pillar 2
 
-# Make one run cheap
+# Fast Tests
+
+Is one run cheap?
 
 ---
 
@@ -1268,11 +1262,8 @@ Notes:
 
 # Thank you!
 
-Questions?
+Now it's time for **Q&A**.
 
-The **Spring Boot Testing Newsletter**: best practices, recipes and quick wins in your inbox - **rieckpil.de/newsletter**
+You'll receive an email from me with the slides soon.
 
-![h:170](../../shared/assets/newsletter-signup-qr.png)
-
-- [LinkedIn: linkedin.com/in/rieckpil](https://www.linkedin.com/in/rieckpil)
-- [Mail: philip@pragmatech.digital](mailto:philip@pragmatech.digital)
+[Philip Riecks](https://rieckpil.de/) · [PragmaTech GmbH](https://pragmatech.digital/)
