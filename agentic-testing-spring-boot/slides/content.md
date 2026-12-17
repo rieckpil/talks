@@ -660,54 +660,77 @@ Notes:
 
 <!-- _class: light -->
 
-## Mutation testing: does a test notice a bug?
+## Mutation testing by example
 
-![center h:400](../../shared/assets/mutation-testing-explained-corrected.png)
+```java
+boolean isAdult(int age) {
+  return age >= 18;
+}
 
-PIT changes your code on purpose. A good test fails. Green tests after a change prove nothing.
+@Test
+void adultIsAdult() {
+  assertThat(isAdult(30)).isTrue();
+}
+```
 
-<!--
-Notes:
-- Coverage only shows which code ran. Mutation testing shows whether a test would catch a wrong behavior.
-- Top: PIT changes a condition (age != 18) and the tests fail: the mutant is killed. Bottom: PIT changes a return value and the tests stay green: the mutant survived.
-- Tool: PIT (pitest.org). Source of the image: prompt-it-right talk.
--->
-
----
-
-<!-- _class: light reveal boxes boxes3 -->
-
-## Mutation testing: killed or survived?
-
-* <span class="icon">🧬</span>Mutate<small>change a condition or a return value</small>
-* <span class="icon">🧪</span>Run the tests<small>only the tests that cover the class</small>
-* <span class="icon">🕵️</span>Killed or survived?<small>survived = the test proves nothing</small>
+Line coverage: **100%**. The test is green. But what if `>=` becomes `>`?
 
 <!--
 Notes:
-- Three steps PIT repeats for every mutant. Killed: a test failed, good. Survived: tests stayed green, the test is too weak.
-- Surviving mutants are the list of tests the agent must fix.
+- A tiny method and one test. JaCoCo says 100% line coverage and the build is green.
+- Question to the audience: would this test notice a bug at the boundary (age 18)? No.
+- Next slide: what PIT does, step by step.
 -->
 
 ---
 
 <!-- _class: light reveal -->
 
-## Mutation testing: agent loop, only your changes
+<style scoped>
+ul { list-style: none; margin: 0.6em 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+ul > li { display: grid; grid-template-columns: 44px 2.1fr 0.9fr; align-items: center; gap: 14px; margin: 0; padding: 0.55em 0.9em; font-size: 0.88em; line-height: 1.25;
+  background: #fff; border: 3px solid var(--pt-link); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.14); }
+ul > li::before, ul > li::marker { content: none; }
+ul > li .n { font-family: 'Architects Daughter', cursive; font-size: 2em; color: var(--pt-link); text-align: center; }
+ul > li .t { font-family: 'Architects Daughter', cursive; font-size: 1.15em; }
+ul > li .r { font-family: 'Architects Daughter', cursive; font-size: 1.15em; color: var(--pt-muted); text-align: center; }
+ul > li:nth-child(3) { border-color: #dc2626; }
+ul > li:nth-child(3) .n, ul > li:nth-child(3) .r { color: #dc2626; }
+ul > li:nth-child(4) { border-color: #16a34a; }
+ul > li:nth-child(4) .n, ul > li:nth-child(4) .r { color: #16a34a; }
+</style>
 
-```shell
-./mvnw test-compile org.pitest:pitest-maven:mutationCoverage -DwithHistory
-```
+## What PIT does, step by step
 
-* The agent writes a green test, PIT lists the survivors, the agent fixes the test
-* Incremental: PIT keeps a history file and only checks what changed
-* Cache the history file in CI: a pull request pays only for its own changes
+* <span class="n">1</span><span class="t">🧬 PIT mutates the code: `age >= 18` becomes `age > 18`</span><span class="r">a mutant is born</span>
+* <span class="n">2</span><span class="t">🧪 PIT runs the tests: `isAdult(30)` is still `true`</span><span class="r">the tests stay green</span>
+* <span class="n">3</span><span class="t">❌ Nobody checks age 18: the mutant survived</span><span class="r">the test proves little</span>
+* <span class="n">4</span><span class="t">✅ Add a boundary test: `isAdult(18)` must be `true`</span><span class="r">the mutant fails: killed</span>
 
 <!--
 Notes:
-- Full mutation runs are slow. Run it incrementally, like the "new code" setting in SonarQube.
-- Check the exact options (withHistory, historyInputFile, historyOutputFile) against the PIT Maven plugin docs before using them.
-- Idea: add a reviewer agent (test-setup-review skill) as second check on the tests.
+- Step 1: PIT changes the bytecode, here the operator. Step 2: it runs only the tests that cover this class. The test with age 30 still passes.
+- Step 3: surviving mutant = a gap. The line was covered, but no test checks the boundary.
+- Step 4: with the new test, the mutant fails the test and is killed. Real PIT mutators: conditionals boundary, negated conditionals, return values, removed calls.
+- Agent loop: the agent reads the surviving mutants and writes the missing tests.
+-->
+
+---
+
+<!-- _class: light reveal boxes boxes3 -->
+
+## Mutation testing: start with the new code
+
+* <span class="icon">🆕</span>Only the new code<small>changed lines per PR</small>
+* <span class="icon">🧱</span>Not the whole code base<small>too slow and too noisy at once</small>
+* <span class="icon">🤖</span>Close the loop<small>the agent fixes the surviving mutants</small>
+
+<!--
+Notes:
+- Do not introduce mutation testing for a whole large code base at once: the run takes long and the list of survivors is too big to act on.
+- Start with the new and changed code only, like the "new code" setting in SonarQube. Every pull request then pays only for its own changes.
+- Technical detail: PIT Maven plugin with ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage -DwithHistory keeps a history file and only re-checks what changed. Cache the history file in CI. Check the exact options (withHistory, historyInputFile, historyOutputFile) against the PIT docs.
+- Agent loop: the agent writes a green test, PIT lists the survivors, the agent fixes the tests. Idea: a reviewer agent (test-setup-review skill) as a second check.
 -->
 
 ---
