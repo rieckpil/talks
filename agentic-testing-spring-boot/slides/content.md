@@ -513,20 +513,114 @@ Notes:
 
 ---
 
-<!-- _class: light reveal boxes boxes3 -->
+<!-- _class: light -->
 
-## Teach the agent: the basic skill setup
+## Teach the agent: a skill is a Markdown file
 
-* <span class="icon">📄</span>CLAUDE.md / AGENTS.md<small>short rules, point to the testing skill</small>
-* <span class="icon">🧩</span>One testing skill<small>which test type, when, and the hard requirements</small>
-* <span class="icon">📚</span>Good and bad examples<small>from your own project</small>
+```text
+.claude/skills/
+├── spring-boot-testing/         the router, the entry point
+└── unit-testing/
+    ├── SKILL.md                 trigger, project knobs, scope, rules, workflow
+    └── references/
+        ├── testing-standards.md rules with IDs and severity
+        └── examples.md          good and bad pairs
+```
+
+Plain files in your repository. Every agent session gets the same rules.
 
 <!--
 Notes:
-- The agent defaults to @SpringBootTest and mocks everywhere. The skill decides the test type before it writes a line: unit, slice or integration.
-- Keep CLAUDE.md or AGENTS.md short: the skill carries the detail and loads only when tests are written.
-- Examples of good and bad tests teach the style of the project better than rules do.
-- Works with Claude Code, Codex, Copilot and Cursor. The full library comes in the course pitch.
+- Skills are Markdown files in the repo. No tool to buy, no lock-in. Works with Claude Code, Codex, Copilot and Cursor.
+- Keep CLAUDE.md or AGENTS.md short and point to the skills: the skills load only when tests are written.
+- Source of the structure: the prompt-it-right talk, skills block.
+-->
+
+---
+
+<!-- _class: light -->
+
+<style scoped>
+.router { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 0.3em; font-family: 'Architects Daughter', cursive; }
+.router .top { display: flex; align-items: center; gap: 14px; }
+.router .top .sketch { font-size: 1em; padding: 0.5em 0.9em; }
+.router .top .arrow { font-size: 1.6em; color: var(--pt-link); }
+.router .down { font-size: 1.1em; color: var(--pt-link); }
+.router .kids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+.router .kids .sketch { font-size: 0.8em; padding: 0.45em 0.3em; }
+.router .kids .sketch small { font-size: 0.7em; }
+</style>
+
+## The router skill: one entry point
+
+<div class="router">
+  <div class="top">
+    <div class="sketch">🤖 Agent<small>write a test</small></div>
+    <div class="arrow">→</div>
+    <div class="sketch accent">🧭 spring-boot-testing<small>the router, the only skill the tool lists</small></div>
+  </div>
+  <div class="down">↓ opens the right child skill by path</div>
+  <div class="kids">
+    <div class="sketch accent">unit-testing<small>plain classes, no Spring</small></div>
+    <div class="sketch accent">slice-testing<small>JPA, JSON, HTTP clients</small></div>
+    <div class="sketch accent">slice-web-testing<small>controllers, security</small></div>
+    <div class="sketch accent">integration-testing<small>one journey, real HTTP</small></div>
+    <div class="sketch accent">testcontainers-setup<small>fast and reusable</small></div>
+    <div class="sketch accent">e2e-ui-testing<small>few browser journeys</small></div>
+    <div class="sketch good">test-setup-review<small>review, read-only</small></div>
+  </div>
+</div>
+
+<!--
+Notes:
+- The router is the only skill the tool lists. It decides the test type before the agent writes a line, then opens the matching child skill by path. This keeps the context small and the choice consistent.
+- Children: unit, slice, slice web, integration, Testcontainers setup, e2e UI, plus a read-only review skill.
+- The full library is part of the course pitch at the end.
+-->
+
+---
+
+<!-- _class: light -->
+
+## The description is the trigger
+
+```yaml
+---
+name: unit-testing
+description: Write, review or refactor unit tests for Spring Boot
+  classes ... without a Spring context. Use when the user asks for
+  a unit test, mentions JUnit, Mockito or AssertJ ... Not for
+  @SpringBootTest, slice tests or Testcontainers ...
+---
+```
+
+Write it like a routing rule: when to use it, and when **not** to.
+
+<!--
+Notes:
+- The frontmatter is what the agent sees first. A precise "Use when ... Not for ..." keeps the skills from overlapping.
+-->
+
+---
+
+<!-- _class: light -->
+
+## Rules with IDs and severity
+
+```text
+[U1-H]   no Spring context in a unit test
+[U2-H]   time from an injected Clock, never now()
+[T7-H]   a failure message on every assertion
+[T27-H]  bounded waits, never Thread.sleep
+```
+
+Severity: **C** blocks, **H** must fix, **M** fix or justify, **L** mention only.
+
+<!--
+Notes:
+- The agent reports the rule IDs, so you see which rule fired and why.
+- Project knobs (assertion library, build commands, parallel mode) live in a small table in SKILL.md. Only that table changes per project.
+- Good and bad example pairs in examples.md teach the style better than rules alone.
 -->
 
 ---
@@ -564,21 +658,56 @@ Notes:
 
 ---
 
-<!-- _class: light reveal -->
+<!-- _class: light -->
 
-## Mutation testing: who tests the tests?
+## Mutation testing: does a test notice a bug?
 
-<div class="flow big">
-  <div class="sketch accent">🧬 Mutation testing<small>break the code on purpose</small></div>
-  <div class="arrow">+</div>
-  <div class="sketch accent">🕵️ Reviewer agent<small>a second agent checks the tests</small></div>
-</div>
+![center h:400](../../shared/assets/mutation-testing-explained-corrected.png)
 
-* Surviving mutant = a test that proves nothing
+PIT changes your code on purpose. A good test fails. Green tests after a change prove nothing.
 
 <!--
 Notes:
-- Demo idea: agent test is green, PIT shows surviving mutants, agent fixes the test.
+- Coverage only shows which code ran. Mutation testing shows whether a test would catch a wrong behavior.
+- Top: PIT changes a condition (age != 18) and the tests fail: the mutant is killed. Bottom: PIT changes a return value and the tests stay green: the mutant survived.
+- Tool: PIT (pitest.org). Source of the image: prompt-it-right talk.
+-->
+
+---
+
+<!-- _class: light reveal boxes boxes3 -->
+
+## Mutation testing: killed or survived?
+
+* <span class="icon">🧬</span>Mutate<small>change a condition or a return value</small>
+* <span class="icon">🧪</span>Run the tests<small>only the tests that cover the class</small>
+* <span class="icon">🕵️</span>Killed or survived?<small>survived = the test proves nothing</small>
+
+<!--
+Notes:
+- Three steps PIT repeats for every mutant. Killed: a test failed, good. Survived: tests stayed green, the test is too weak.
+- Surviving mutants are the list of tests the agent must fix.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Mutation testing: agent loop, only your changes
+
+```shell
+./mvnw test-compile org.pitest:pitest-maven:mutationCoverage -DwithHistory
+```
+
+* The agent writes a green test, PIT lists the survivors, the agent fixes the test
+* Incremental: PIT keeps a history file and only checks what changed
+* Cache the history file in CI: a pull request pays only for its own changes
+
+<!--
+Notes:
+- Full mutation runs are slow. Run it incrementally, like the "new code" setting in SonarQube.
+- Check the exact options (withHistory, historyInputFile, historyOutputFile) against the PIT Maven plugin docs before using them.
+- Idea: add a reviewer agent (test-setup-review skill) as second check on the tests.
 -->
 
 ---
@@ -678,6 +807,24 @@ Notes:
 - Hard for integration tests: data setup (fixed IDs, shared tables, cleanup between tests) and resource sharing (one DB, one Testcontainer, fixed ports).
 - Solvable now: the agent does the tedious refactoring (unique data per test, no cleanup, no shared mutable state) when a skill tells it the rules.
 - Enable with junit.jupiter.execution.parallel.enabled=true in junit-platform.properties.
+-->
+
+---
+
+<!-- _class: light reveal boxes boxes3 -->
+
+## External resources: manage them properly
+
+* <span class="icon">🐳</span>One container per build<small>not one per test class</small>
+* <span class="icon">♻️</span>Share and reuse<small>static container, @ServiceConnection, reuse locally</small>
+* <span class="icon">🧹</span>Isolate the data, not the container<small>unique data per test, no restarts</small>
+
+<!--
+Notes:
+- Testcontainers (database, broker, LocalStack) are a big part of a slow integration suite: every container start costs seconds, and a new container per test class multiplies it.
+- Start the container once per build and share it across the test classes. Spring Boot @ServiceConnection wires it without extra properties. Reusable containers speed up local runs.
+- Parallel tests share the container, so isolate the data per test (unique IDs, own tenant or schema) instead of restarting the container.
+- Agents tend to start a container per test class unless the skill says otherwise: that is why the testcontainers-setup skill exists.
 -->
 
 ---
