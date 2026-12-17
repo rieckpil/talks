@@ -5,7 +5,7 @@ title: 'Agentic Testing for Spring Boot'
 class: light
 paginate: true
 transition: pt-fade
-header: 'Agentic Testing for Spring Boot · Live Webinar · 17.12.2026'
+header: 'Webinar: Agentic Testing for Spring Boot | 17.12.2026'
 footer: '![](../../shared/assets/logo.webp) Philip Riecks · [@rieckpil](https://x.com/rieckpil) · [PragmaTech GmbH](https://pragmatech.digital/)'
 style: |
   .roof { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 76px; font-family: 'Architects Daughter', cursive; }
@@ -40,6 +40,47 @@ Webinar: Thu 17.12.2026, 16:00 UTC (17:00 Berlin), 45 min talk + 15 min Q&A, Zoo
 Script: business-development/sales/funnels/agentic-testing-webinar/script.md
 Offer rules: one sentence at the start, one block at minute 45, one reminder at the end.
 -->
+
+<!-- _class: light -->
+<!-- _paginate: false -->
+<!-- _footer: '' -->
+
+<style scoped>
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.7); opacity: 0.35; } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-12px) rotate(0.6deg); } }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+section { justify-content: center; }
+.live { display: flex; align-items: center; gap: 0.6em; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pt-muted); font-size: 0.8em; }
+.live .dot { width: 0.9em; height: 0.9em; border-radius: 50%; background: #dc2626; animation: pulse 1.6s ease-in-out infinite; }
+h1 { margin: 0.25em 0 0.1em; }
+h1 .wait span { animation: blink 1.4s infinite; }
+h1 .wait span:nth-child(2) { animation-delay: 0.2s; }
+h1 .wait span:nth-child(3) { animation-delay: 0.4s; }
+.ask { display: flex; gap: 28px; margin-top: 1.2em; }
+.ask .sketch { flex: 1; font-size: 1.35em; padding: 0.9em 0.8em; animation: bob 3.6s ease-in-out infinite; }
+.ask .sketch:nth-child(2) { animation-delay: 1.2s; }
+.ask .sketch small { font-size: 0.7em; }
+p.lead { font-size: 1.1em; margin: 0.3em 0 0; }
+</style>
+
+<div class="live"><span class="dot"></span>Live webinar · 17.12.2026</div>
+
+# We are starting soon<span class="wait"><span>.</span><span>.</span><span>.</span></span>
+
+<p class="lead">While you wait, please tell us in the chat:</p>
+
+<div class="ask">
+  <div class="sketch accent">🌍 Where are you dialing in from?<small>city or country</small></div>
+  <div class="sketch accent">🤖 Your preferred coding agent?<small>Claude Code, Codex, Copilot, Cursor ...</small></div>
+</div>
+
+<!--
+Notes:
+- Waiting slide, show it while people join. Read a few answers aloud from the chat.
+- Animations (pulsing dot, floating boxes, blinking dots) only run in the HTML view, not in the PDF.
+-->
+
+---
 
 <!-- _paginate: false -->
 <!-- _header: '' -->
@@ -119,6 +160,8 @@ Notes:
 ---
 
 <!-- _class: light section -->
+
+![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-3.jpg)
 
 ## Why now
 
@@ -234,7 +277,112 @@ Notes:
 ---
 
 <!-- _class: light -->
-<!-- header: 'Agentic Testing for Spring Boot · Agenda' -->
+
+<style scoped>
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 0.9em; }
+.card { box-sizing: border-box; padding: 0.8em 0.6em; text-align: center; min-height: 9.2em; display: flex; flex-direction: column; justify-content: center; gap: 0.2em;
+  border: 3px solid #dc2626; background: rgba(220, 38, 38, 0.06); border-radius: 14px 14px 14px 14px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.12); }
+.card .icon { font-size: 2em; line-height: 1.1; }
+.card b { font-family: 'Architects Daughter', cursive; font-size: 1.35em; color: #dc2626; font-weight: 400; line-height: 1.1; }
+.card small { font-size: 0.72em; color: var(--pt-muted); }
+.result { margin-top: 1em; padding: 0.7em 1em; text-align: center; font-family: 'Architects Daughter', cursive; font-size: 1.5em; color: #fff; background: #dc2626; border-radius: 12px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.18); }
+</style>
+
+## The status quo today
+
+<div class="cards">
+  <div class="card"><span class="icon">🤖</span><b>Everyone uses coding agents</b><small>all day, in every team</small></div>
+  <div class="card"><span class="icon">🔀</span><b>Many things in parallel</b><small>several sessions at once</small></div>
+  <div class="card"><span class="icon">🧠</span><b>Many context switches</b><small>review, prompt, review, prompt</small></div>
+  <div class="card"><span class="icon">🐢</span><b>Slow feedback</b><small>builds, tests, CI, review</small></div>
+</div>
+
+<div class="result">😬 Shaky confidence in every deployment</div>
+
+<!--
+Notes:
+- Same red-box idea as the status quo section on pragmatech.digital.
+- Everyone uses coding agents, works on several things at once, switches context all the time, and waits on slow feedback. The result: nobody feels safe when deploying.
+-->
+
+---
+
+<!-- _class: light -->
+
+<style scoped>
+@keyframes chipGood {
+  0% { transform: translateX(0); opacity: 0; background: #38bdf8; }
+  5% { opacity: 1; }
+  80% { transform: translateX(830px); opacity: 1; background: #38bdf8; }
+  88% { transform: translateX(830px); opacity: 1; background: #16a34a; }
+  96% { transform: translateX(830px); opacity: 0; background: #16a34a; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes chipBad {
+  0% { transform: translateX(0); opacity: 0; background: #38bdf8; }
+  5% { opacity: 1; }
+  45% { transform: translateX(445px); opacity: 1; background: #38bdf8; }
+  52% { transform: translateX(445px); opacity: 1; background: #dc2626; }
+  62% { transform: translateX(445px); opacity: 1; background: #dc2626; }
+  92% { transform: translateX(0); opacity: 1; background: #dc2626; }
+  98% { transform: translateX(0); opacity: 0; background: #dc2626; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes reason { 0%, 48% { opacity: 0; } 54%, 64% { opacity: 1; } 72%, 100% { opacity: 0; } }
+@keyframes glow { 0%, 100% { box-shadow: 3px 4px 0 rgba(15,23,42,0.14); } 50% { box-shadow: 0 0 24px rgba(14,165,233,0.55); } }
+.engine { position: relative; width: 1120px; height: 250px; margin: 0.6em 0 0; font-family: 'Architects Daughter', cursive; }
+.engine .track { position: absolute; left: 130px; right: 140px; top: 124px; height: 4px; background: var(--pt-muted); opacity: 0.35; }
+.engine .box { position: absolute; top: 80px; height: 90px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.05em; line-height: 1.1;
+  background: #fff; border: 3px solid var(--pt-link); color: var(--pt-link); border-radius: 12px; box-shadow: 3px 4px 0 rgba(15,23,42,0.14); z-index: 1; }
+.engine .box small { font-size: 0.62em; color: var(--pt-muted); margin-top: 0.2em; }
+.engine .src { left: 0; width: 130px; border-color: var(--pt-heading); color: var(--pt-heading); }
+.engine .chk { width: 160px; animation: glow 3s ease-in-out infinite; }
+.engine .c1 { left: 190px; }
+.engine .c2 { left: 385px; animation-delay: 0.5s; }
+.engine .c3 { left: 580px; animation-delay: 1s; }
+.engine .c4 { left: 775px; animation-delay: 1.5s; }
+.engine .prod { left: 980px; width: 140px; border-color: #16a34a; color: #16a34a; }
+.engine .chip { position: absolute; left: 140px; width: 150px; height: 26px; line-height: 26px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fff; border-radius: 13px; z-index: 3; opacity: 0; box-shadow: 0 2px 6px rgba(15,23,42,0.3); }
+.engine .chip.good { top: 40px; animation: chipGood 12s linear infinite; }
+.engine .chip.bad { top: 188px; animation: chipBad 12s linear infinite 6s; }
+.engine .why { position: absolute; left: 560px; top: 218px; width: 200px; white-space: nowrap; text-align: center; color: #dc2626; font-size: 1.05em; opacity: 0; animation: reason 12s linear infinite 6s; }
+.legend { display: flex; gap: 2em; margin-top: 0.4em; font-size: 0.95em; }
+.legend .g { color: #16a34a; font-weight: 600; }
+.legend .r { color: #dc2626; font-weight: 600; }
+</style>
+
+## The goal: a **Fast Feedback Engine**
+
+<div class="engine">
+  <div class="track"></div>
+  <div class="box src">👩‍💻 + 🤖<small>developers and agents</small></div>
+  <div class="box chk c1">Local verification</div>
+  <div class="box chk c2">Tests</div>
+  <div class="box chk c3">Regression</div>
+  <div class="box chk c4">Standards</div>
+  <div class="box prod">🚀 Production</div>
+  <div class="chip good">feat: payment retry</div>
+  <div class="chip bad">feat: discount rules</div>
+  <div class="why">regression found</div>
+</div>
+
+<div class="legend"><span class="g">Good change: straight to production</span><span class="r">Failing change: back to its author, with the reason</span></div>
+
+<!--
+Notes:
+- Same idea as the Fast Feedback Engine animation on pragmatech.digital: changes from developers and agents run through local verification, tests, regression and standards.
+- The animation only runs in the HTML view. In the PDF you see the static layout.
+- North star: confidence in every commit.
+-->
+
+---
+
+<!-- _class: light -->
+
+<style scoped>
+.roof { margin-top: 112px; }
+.roof .floor { display: none; }
+</style>
 
 <div class="roof">
   <div class="top">Agentic development<small>the speed your agent gives you</small></div>
@@ -255,7 +403,6 @@ Notes:
 ---
 
 <!-- _class: light -->
-<!-- header: 'Agentic Testing for Spring Boot · Pillar 1' -->
 
 <div class="roof">
   <div class="top">Agentic development<small>the speed your agent gives you</small></div>
@@ -271,9 +418,50 @@ Notes:
 
 <!-- _class: light section -->
 
+![bg right:33% hue-rotate:-75deg](../../shared/assets/agentic-testing-spring-boot/abstract-check.jpg)
+
 ## Pillar 1
 
-# Green is not enough
+# Trustworthy Tests
+
+Can I believe green?
+
+---
+
+<!-- _class: light reveal -->
+
+<style scoped>
+ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin: 1.2em 0 0; padding: 0; list-style: none; }
+ul > li {
+  position: relative; margin: 0; padding: 0.8em 0.6em; min-height: 11em;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em;
+  text-align: center; font-size: 1.35em; line-height: 1.15;
+  font-family: 'Architects Daughter', cursive;
+  background: #fff; color: var(--pt-heading);
+  border: 3px solid var(--pt-heading);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.14);
+}
+ul > li::before, ul > li::marker { content: none; }
+ul > li:nth-child(2) { border-color: #dc2626; color: #dc2626; border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px; }
+ul > li:nth-child(3) { border-color: #16a34a; color: #16a34a; }
+ul > li:not(:last-child)::after { content: '→'; position: absolute; right: -46px; top: 50%; transform: translateY(-50%); font-size: 1.5em; color: var(--pt-link); }
+ul > li .icon { font-size: 2em; line-height: 1.1; }
+ul > li small { font-size: 0.65em; color: var(--pt-muted); }
+</style>
+
+## Generated tests feel safe
+
+* <span class="icon">🤖</span>Generated tests<small>tons of green</small>
+* <span class="icon">😌</span>Sense of safety<small>but it is not safety</small>
+* <span class="icon">🎯</span>Confidence in every commit<small>the real goal. It needs more than tons of tests: automation, standards, fast feedback</small>
+
+<!--
+Notes:
+- Generated tests give a feeling of safety. A feeling is not the same as safety.
+- The goal is confidence in every commit. Tests are one part: the rest is automation (CI, checks like oasdiff, mutation testing), standards and fast feedback.
+- This leads into the next slides: what makes a test trustworthy.
+-->
 
 ---
 
@@ -345,7 +533,6 @@ Notes:
 ---
 
 <!-- _class: light -->
-<!-- header: 'Agentic Testing for Spring Boot · Pillar 2' -->
 
 <div class="roof">
   <div class="top">Agentic development<small>the speed your agent gives you</small></div>
@@ -360,6 +547,8 @@ Notes:
 ---
 
 <!-- _class: light section -->
+
+![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-2.jpg)
 
 ## Pillar 2
 
@@ -465,7 +654,6 @@ Notes:
 ---
 
 <!-- _class: light -->
-<!-- header: 'Agentic Testing for Spring Boot · Pillar 3' -->
 
 <div class="roof">
   <div class="top">Agentic development<small>the speed your agent gives you</small></div>
@@ -480,6 +668,8 @@ Notes:
 ---
 
 <!-- _class: light section -->
+
+![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-4.jpg)
 
 ## Pillar 3
 
@@ -580,7 +770,8 @@ Notes:
 ---
 
 <!-- _class: light section -->
-<!-- header: 'Agentic Testing for Spring Boot · Together' -->
+
+![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-6.jpg)
 
 ## Put it together
 
@@ -623,7 +814,6 @@ Notes:
 ---
 
 <!-- _class: light -->
-<!-- header: 'Agentic Testing for Spring Boot · Wrap-up' -->
 
 <div class="roof">
   <div class="top">Agentic development<small>the speed your agent gives you</small></div>
@@ -644,7 +834,6 @@ Notes:
 ---
 
 <!-- _class: light statement -->
-<!-- _header: '' -->
 
 # The agent gives you speed. The **three pillars** keep the roof up.
 
@@ -677,21 +866,131 @@ Notes:
 
 ---
 
-<!-- _class: light -->
+<!-- _class: light section -->
 
-## Next step (optional)
+![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-5.jpg)
+
+## The course
+
+# Agentic Spring Boot Testing
+
+<!--
+Notes:
+- Calm block, 3-4 minutes. Page: pragmatech.digital/agentic-spring-boot-testing-course
+- Online course plus the Skill Library you tailor to your project. Works with Claude Code, Codex, Copilot and Cursor.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+<style scoped>
+.sketch { padding: 0.45em 0.5em; font-size: 0.95em; }
+.two { gap: 14px; }
+ul { margin-top: 0.4em; }
+</style>
+
+## The Skill Library: 7 skills
+
+<div class="two">
+  <div class="sketch accent">🧱 unit-testing<small>fast, no context bloat</small></div>
+  <div class="sketch accent">🍰 slice-testing<small>right-sized contexts</small></div>
+  <div class="sketch accent">🌐 slice-testing-webmvc<small>web layer, @WebMvcTest</small></div>
+  <div class="sketch accent">🔗 integration-testing<small>full context, still fast</small></div>
+  <div class="sketch accent">🧭 e2e-testing<small>stable end-to-end flows</small></div>
+  <div class="sketch accent">🐳 testcontainers-setup<small>real infra, reused containers</small></div>
+</div>
+
+* Plus **test-setup-reviewer**: flags test anti-patterns for you
+
+<!--
+Notes:
+- Plain Markdown SKILL.md files. You own them, no vendor lock-in, no subscription.
+- Works with Claude Code, Codex, GitHub Copilot, Cursor and any skill-aware agent. Maven and Gradle, Spring Boot 3 and 4.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Inside every skill
 
 <div class="flow big">
-  <div class="sketch accent">🎓 Course<small>skills + full walkthrough</small></div>
+  <div class="sketch accent">📏 Hard requirements<small>one test type per concern</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">⚡ Parallel by default<small>one cached context per build</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">✅ Good and bad examples<small>from the PetClinic suite</small></div>
+</div>
+
+* The agent picks the right test type **before** it writes a line
+
+<!--
+Notes:
+- Each SKILL.md: Hard requirements, Parallel by default, Example, References.
+- Enforces testing standards, best practices (no @SpringBootTest by default), minimum overhead (LSP navigation) and parallelizability.
+- The skills are tailored per project: that is the variable part.
+-->
+
+---
+
+<!-- _class: light metrics -->
+
+## Same agent, same app: without and with skills
+
+- **5 / 12** meaningful tests, **38.4 s** without skills
+- **8 / 8** meaningful tests, **4.1 s** with skills
+- **~9x** faster
+
+<!--
+Notes:
+- Illustrative: from a single local run on Spring PetClinic. Say so out loud, do not oversell.
+- Without skills: 12 tests, 5 of 12 with meaningful assertions, 38.4 s. With skills: 8 tests, 8 of 8 meaningful, 4.1 s.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## What you learn
+
+<div class="flow big">
+  <div class="sketch">🚧 Why AI tests<small>are bad by default</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">🧰 Build the harness<small>CLAUDE.md, AGENTS.md, skills</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch good">⚡ Fast daily workflow<small>TDD, PRs, maintenance</small></div>
+</div>
+
+* 6 modules, 25 video lessons, about 3 hours, hands-on in Spring PetClinic
+
+<!--
+Notes:
+- Modules: 1 Why AI tests are bad by default. 2 Building the harness. 3 The Skill Library applied to PetClinic. 4 Making the suite fast. 5 The daily workflow. 6 Wrap-up with a checklist for your team.
+- Insights: context starvation, the four default failures, slice first, one context per build, the reviewer loop, harness over prompts.
+- Prerequisite: you have written Spring Boot tests before. Not a prompt-engineering course.
+-->
+
+---
+
+<!-- _class: light -->
+
+## Webinar offer: 24 hours only
+
+<div class="flow big">
+  <div class="sketch accent">🎓 Course or Bundle<small>30% off for 24 hours</small></div>
   <div class="arrow">+</div>
-  <div class="sketch accent">🔧 Feedback Engine Inspection<small>free, we find at least one improvement in the first call</small></div>
+  <div class="sketch accent">📞 1:1 video call<small>1 hour, first 10 buyers</small></div>
 </div>
 
 <!--
 Notes:
-- Calm block, 2-3 minutes. 30% off for 24 hours, say the end time in UTC and Berlin time.
-- Say who it is not for. 60-day money-back guarantee. Say both prices after the discount.
-- Put the link in the chat. If today was enough, that is fine too.
+- 30% off the Course Edition (329 EUR list, 1 seat) and the Bundle Edition (490 EUR list, 1 seat, adds Masterclass, TDD and Mockito courses). Regional discount is already included on top. Say the final prices from the checkout page.
+- 1:1 call: 1 hour on your setup, a problem at work or your test strategy. Worth 199 EUR. Included for the first 10 buyers of Course or Bundle in the next 24 hours.
+- Say the end time in UTC and Berlin time. Put the link in the chat.
+- Who it is not for: no Spring Boot testing basics yet (start with the Bundle) or not willing to let an agent touch your tests.
+- 60-day money-back guarantee: one email, no questions asked. 12 months of skill updates.
+- If today was enough, that is fine too.
 -->
 
 ---
