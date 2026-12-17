@@ -33,6 +33,15 @@ style: |
   .good { border-color: #16a34a !important; color: #16a34a; }
   .big .sketch { font-size: 1.3em; padding: 0.7em 0.8em; }
   .flow.big { gap: 12px; flex-wrap: nowrap; }
+  section.boxes ul { display: grid; gap: 22px; margin: 1em 0 0; padding: 0; list-style: none; }
+  section.boxes3 ul { grid-template-columns: repeat(3, 1fr); }
+  section.boxes4 ul { grid-template-columns: repeat(4, 1fr); }
+  section.boxes ul > li { margin: 0; padding: 0.8em 0.6em; min-height: 9.5em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; text-align: center; font-size: 1.25em; line-height: 1.15; font-family: 'Architects Daughter', cursive; background: #fff; color: var(--pt-link); border: 3px solid var(--pt-link); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 3px 4px 0 rgba(15,23,42,0.14); }
+  section.boxes ul > li::before, section.boxes ul > li::marker { content: none; }
+  section.boxes ul > li:nth-child(even) { border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px; }
+  section.boxes ul > li .icon { font-size: 2em; line-height: 1.1; }
+  section.boxes ul > li small { font-size: 0.62em; color: var(--pt-muted); }
+  section.boxes4 ul > li { font-size: 1.05em; min-height: 8em; }
 ---
 
 <!--
@@ -465,36 +474,59 @@ Notes:
 
 ---
 
-<div class="two">
-  <div class="sketch bad">❌ <code>@SpringBootTest</code><small>for a utility class</small></div>
-  <div class="sketch bad">❌ Mock of the class under test<small>you test the mock</small></div>
-  <div class="sketch bad">❌ Assertions repeat the code<small>always green</small></div>
-  <div class="sketch good">✅ One behavior, one clear assertion<small>fails when the behavior breaks</small></div>
-</div>
+<!-- _class: light reveal boxes boxes4 -->
+
+## What builds confidence in green tests?
+
+* <span class="icon">🧠</span>Know how to test a Spring Boot app<small>this talk</small>
+* <span class="icon">🐤</span>Canary testing in production<small>a few users first</small>
+* <span class="icon">🚩</span>Feature flags<small>ship dark, switch on later</small>
+* <span class="icon">🚀</span>Fast deployments<small>small, frequent releases</small>
+* <span class="icon">↩️</span>Rollback procedures<small>undo in minutes</small>
+* <span class="icon">🚧</span>Additional quality gates<small>static analysis, API checks, mutation</small>
+* <span class="icon">➕</span>And more ...<small>observability, alerts, reviews</small>
 
 <!--
 Notes:
-- Show real bad examples from the demo next to one meaningful test.
-- TODO: pick the examples from the course demo folder.
+- Green tests alone do not give confidence. The first box is what this talk is about. The rest surrounds the tests: how you ship and how you recover.
+- Canary testing in production: roll out to a small share of traffic first.
+- Feature flags: deploy code switched off, enable it step by step.
+- Fast deployments and rollback procedures: a bad change costs minutes, not days.
+- Quality gates: static analysis, API compatibility checks (oasdiff, next slides), mutation testing.
 -->
 
 ---
 
-<!-- _class: light reveal -->
+<!-- _class: light reveal boxes boxes3 -->
 
-## Who tests the tests?
+## My defaults for every project
 
-<div class="flow big">
-  <div class="sketch accent">🧬 Mutation testing<small>break the code on purpose</small></div>
-  <div class="arrow">+</div>
-  <div class="sketch accent">🕵️ Reviewer agent<small>a second agent checks the tests</small></div>
-</div>
-
-* Surviving mutant = a test that proves nothing
+* <span class="icon">🧩</span>Basic skill setup<small>teach the agent proper tests</small>
+* <span class="icon">🔍</span>oasdiff in the pipeline<small>no silent API changes</small>
+* <span class="icon">🧬</span>Mutation testing<small>do the tests prove anything?</small>
 
 <!--
 Notes:
-- Demo idea: agent test is green, PIT shows surviving mutants, agent fixes the test.
+- Three things I add to every Spring Boot project that works with agents.
+- Next: the skill setup, then oasdiff, then mutation testing.
+-->
+
+---
+
+<!-- _class: light reveal boxes boxes3 -->
+
+## Teach the agent: the basic skill setup
+
+* <span class="icon">📄</span>CLAUDE.md / AGENTS.md<small>short rules, point to the testing skill</small>
+* <span class="icon">🧩</span>One testing skill<small>which test type, when, and the hard requirements</small>
+* <span class="icon">📚</span>Good and bad examples<small>from your own project</small>
+
+<!--
+Notes:
+- The agent defaults to @SpringBootTest and mocks everywhere. The skill decides the test type before it writes a line: unit, slice or integration.
+- Keep CLAUDE.md or AGENTS.md short: the skill carries the detail and loads only when tests are written.
+- Examples of good and bad tests teach the style of the project better than rules do.
+- Works with Claude Code, Codex, Copilot and Cursor. The full library comes in the course pitch.
 -->
 
 ---
@@ -532,6 +564,25 @@ Notes:
 
 ---
 
+<!-- _class: light reveal -->
+
+## Mutation testing: who tests the tests?
+
+<div class="flow big">
+  <div class="sketch accent">🧬 Mutation testing<small>break the code on purpose</small></div>
+  <div class="arrow">+</div>
+  <div class="sketch accent">🕵️ Reviewer agent<small>a second agent checks the tests</small></div>
+</div>
+
+* Surviving mutant = a test that proves nothing
+
+<!--
+Notes:
+- Demo idea: agent test is green, PIT shows surviving mutants, agent fixes the test.
+-->
+
+---
+
 <!-- _class: light -->
 
 <div class="roof">
@@ -556,44 +607,107 @@ Notes:
 
 ---
 
-<div class="flow big">
-  <div class="sketch">🔁 Agent runs tests<small>again</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch">🔁 and again<small>and again</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch bad">⏳ Slow build<small>x every loop</small></div>
-</div>
+<!-- _class: light reveal boxes boxes3 -->
+
+## The shorter the build, the better
+
+* <span class="icon">🐢</span>Slow builds<small>x every agent loop</small>
+* <span class="icon">🎲</span>Flaky tests<small>nobody trusts red</small>
+* <span class="icon">💥</span>The flow is gone<small>you and the agent wait</small>
 
 <!--
 Notes:
-- Each slow build slows down each feedback loop of the agent.
+- Each slow build slows down each feedback loop of the agent. Flaky tests make it worse: the agent retries or "fixes" a test that was never wrong.
+- Slow builds and flakiness kill the flow. How do we get there?
+-->
+
+---
+
+<!-- _class: light reveal boxes boxes3 -->
+
+## How to get there? Speed up the test runs
+
+* <span class="icon">🖥️</span>More hardware<small>locally and in CI</small>
+* <span class="icon">🧵</span>Test parallelization<small>use all cores</small>
+* <span class="icon">♻️</span>Context caching<small>the hidden gem in Spring</small>
+
+<!--
+Notes:
+- Option 1, hardware: bigger CI runners, more cores locally. Simple and it works, but it costs money and does not fix a wasteful suite.
+- Option 2 and 3 are Spring-specific: parallelization and context caching.
+- Deep dive on caching: the-need-for-speed talk.
+-->
+
+---
+
+<!-- _class: light -->
+
+## Test parallelization: easy for unit tests
+
+```properties
+# src/test/resources/junit-platform.properties
+junit.jupiter.execution.parallel.enabled = true
+junit.jupiter.execution.parallel.mode.default = concurrent
+```
+
+Unit tests share nothing, so they just run in parallel.
+
+<!--
+Notes:
+- JUnit 5 runs test classes and methods in parallel with two properties. Unit tests work out of the box because they share no state.
+- Next slide: integration tests are the hard part.
 -->
 
 ---
 
 <!-- _class: light reveal -->
 
-## Fast levers
+## Test parallelization: hard for integration tests
 
 <div class="flow big">
-  <div class="sketch accent">🍰 Slices first<small>@WebMvcTest, @DataJpaTest</small></div>
+  <div class="sketch bad">🗃️ Test data setup<small>tests collide on rows</small></div>
+  <div class="sketch bad">🔌 Shared resources<small>DB, ports, containers</small></div>
   <div class="arrow">→</div>
-  <div class="sketch accent">♻️ One context<small>per build</small></div>
+  <div class="sketch good">✅ Doable<small>when you know how to set it up</small></div>
 </div>
 
-* Many Spring contexts = context starvation
+* Unique data per test and isolated shared resources make it work
 
 <!--
 Notes:
-- Show a real before and after time from the demo.
-- Link: the-need-for-speed talk for the deep dive.
+- Hard for integration tests: data setup (fixed IDs, shared tables, cleanup between tests) and resource sharing (one DB, one Testcontainer, fixed ports).
+- Solvable now: the agent does the tedious refactoring (unique data per test, no cleanup, no shared mutable state) when a skill tells it the rules.
+- Enable with junit.jupiter.execution.parallel.enabled=true in junit-platform.properties.
 -->
 
 ---
 
 <!-- _class: light reveal -->
 
-## Context caching: guard the context count
+## Context caching: the hidden gem
+
+<div class="flow big">
+  <div class="sketch">🧪 Test class<small>its Spring configuration</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch accent">🔑 Cache key<small>same configuration</small></div>
+  <div class="arrow">→</div>
+  <div class="sketch good">⚡ Reuse<small>or a new, slow context</small></div>
+</div>
+
+* One small difference between two tests = one more context start
+
+<!--
+Notes:
+- Spring caches the ApplicationContext across test classes. The key is the merged configuration of the test.
+- Same configuration: instant reuse. One difference (a @MockitoBean, a property, @DirtiesContext): a new context, often 5 to 30 seconds.
+- Agents create such differences all the time without noticing. Next: how to see and guard it.
+-->
+
+---
+
+<!-- _class: light reveal -->
+
+## Spring Test Profiler: track your context count
 
 <div class="flow big">
   <div class="sketch">🧪 Test run</div>
@@ -612,43 +726,6 @@ Notes:
 - CI step: compare contextsCreated with the pinned number (jq plus a small shell check) and fail the build when it grows.
 - Agents add a new @MockitoBean or @DirtiesContext without thinking about it. The guard catches this in the PR.
 - Deep dive: the-need-for-speed talk. Repo: PragmaTech-GmbH/spring-test-profiler.
--->
-
----
-
-<!-- _class: light reveal -->
-
-## Test parallelization
-
-<div class="flow big">
-  <div class="sketch bad">🗃️ Test data setup<small>tests collide on rows</small></div>
-  <div class="sketch bad">🔌 Shared resources<small>DB, ports, containers</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch good">✅ Solvable now<small>the agent refactors the suite</small></div>
-</div>
-
-* Unit tests: parallel is easy. Integration tests: that was the hard part
-
-<!--
-Notes:
-- Hard for integration tests: data setup (fixed IDs, shared tables, cleanup between tests) and resource sharing (one DB, one Testcontainer, fixed ports).
-- Solvable now: the agent does the tedious refactoring (unique data per test, no cleanup, no shared mutable state) when a skill tells it the rules.
-- Enable with junit.jupiter.execution.parallel.enabled=true in junit-platform.properties.
--->
-
----
-
-<!-- _class: light metrics -->
-
-## Before and after
-
-- **TODO s** before
-- **TODO s** after
-- **TODO x** faster
-
-<!--
-Notes:
-- Replace with real measurements from the demo project.
 -->
 
 ---
@@ -747,6 +824,50 @@ Notes:
 
 ---
 
+<!-- _class: light -->
+
+<style scoped>
+.row { margin-top: 0.5em; align-items: center; }
+.row .sketch { font-size: 1em; padding: 0.5em 0.7em; }
+.row > .sketch:first-child { flex: 0 0 210px; }
+.row > .arrow { flex: 0 0 auto; }
+.slot { flex: 1; display: flex; align-items: center; gap: 14px; padding: 0.6em 0.8em; border: 3px dashed var(--pt-link); border-radius: 14px; background: rgba(2, 132, 199, 0.05); position: relative; }
+.slot .tag { position: absolute; top: -0.85em; left: 0.8em; background: #fff; padding: 0 0.5em; font-family: 'Architects Daughter', cursive; font-size: 0.8em; color: var(--pt-link); }
+.slot .sketch { flex: 1; }
+.needs { display: flex; gap: 14px; margin-top: 1em; }
+.needs .sketch { flex: 1; font-size: 0.85em; padding: 0.5em 0.5em; }
+</style>
+
+## Spring PetClinic locally: what it takes
+
+<div class="flow big row">
+  <div class="sketch">🌳 Worktree 1<small>own code</small></div>
+  <div class="arrow">→</div>
+  <div class="slot"><span class="tag">🐳 Compose slot 1</span><div class="sketch accent">☕ PetClinic<small>:8001</small></div><div class="sketch accent">🐘 PostgreSQL<small>:15001</small></div></div>
+</div>
+
+<div class="flow big row">
+  <div class="sketch">🌳 Worktree 2<small>own code</small></div>
+  <div class="arrow">→</div>
+  <div class="slot"><span class="tag">🐳 Compose slot 2</span><div class="sketch accent">☕ PetClinic<small>:8002</small></div><div class="sketch accent">🐘 PostgreSQL<small>:15002</small></div></div>
+</div>
+
+<div class="needs">
+  <div class="sketch good">📄 compose.yaml<small>every port is a variable</small></div>
+  <div class="sketch good">📜 One script<small>claims a slot, up, status, down</small></div>
+  <div class="sketch good">🪝 SessionStart hook<small>starts it in the background</small></div>
+</div>
+
+<!--
+Notes:
+- Each worktree claims a slot. The slot sets all host ports (blog scheme: app 8000+slot, Postgres 15000+slot). No container_name, so Compose projects do not clash.
+- What it takes: a compose file with variable ports, one small script with the logic, and a hook that starts the environment when the session starts. A hook removes it when the worktree goes.
+- Ports in the diagram are illustrative, derived from the blog post scheme.
+- Blog: pragmatech.digital/blog/composable-docker-environment-per-claude-code-session
+-->
+
+---
+
 <!-- _class: light reveal -->
 
 ## Local: the agent checks the real app
@@ -769,30 +890,29 @@ Notes:
 
 ---
 
-<!-- _class: light section -->
+<!-- _class: light -->
 
-![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-6.jpg)
-
-## Put it together
-
-# My real setup
-
----
-
-<div class="flow big">
-  <div class="sketch accent">📄 CLAUDE.md / AGENTS.md<small>the rules</small></div>
-  <div class="arrow">+</div>
-  <div class="sketch accent">🧩 One skill<small>the glue</small></div>
-  <div class="arrow">+</div>
-  <div class="sketch accent">🪝 Hook<small>the feedback</small></div>
+<div class="roof">
+  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
+  <div class="pillars">
+    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
+    <div class="pillar on"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
+  </div>
+  <div class="floor">your codebase</div>
 </div>
 
 <!--
 Notes:
-- Works with Claude Code, Codex, Copilot and Cursor.
-- Live demo or screen share of the real setup.
-- Course reference for examples: agentic-testing-for-spring-boot-course (demo, spring-boot-testing-skills).
+- Summary: three pillars hold the speed of your agent. Trustworthy tests, fast tests, short feedback.
+- Ask: which pillar is the weakest in your project? Answer in the chat.
 -->
+
+---
+
+<!-- _class: light statement -->
+
+# The agent gives you speed. The **three pillars** keep the roof up.
 
 ---
 
@@ -810,32 +930,6 @@ Notes:
 Notes:
 - Free takeaway: the checklist or the skill blueprint.
 -->
-
----
-
-<!-- _class: light -->
-
-<div class="roof">
-  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
-  <div class="pillars">
-    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
-    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
-    <div class="pillar gone"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
-  </div>
-  <div class="floor">your codebase</div>
-</div>
-
-<!--
-Notes:
-- A roof with one pillar removed.
-- Ask: which pillar is the weakest in your project? Answer in the chat.
--->
-
----
-
-<!-- _class: light statement -->
-
-# The agent gives you speed. The **three pillars** keep the roof up.
 
 ---
 
