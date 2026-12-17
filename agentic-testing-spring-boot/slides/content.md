@@ -112,16 +112,6 @@ Notes:
 
 ---
 
-![bg right:33% fit](../../shared/assets/location.png)
-
-### About Philip
-
-- Software Engineer from Herzogenaurach (HQ of adidas & Puma), Germany 🍻
-- Blogging and content creation about testing Java and Spring Boot applications 🍃
-- Founder of [PragmaTech GmbH](https://pragmatech.digital/) - **Enabling Developers to Frequently Deliver** Software with **More Confidence**
-
----
-
 <!-- _class: light -->
 
 ## Help Me Understand You Better
@@ -144,6 +134,16 @@ Notes:
 
 ---
 
+![bg right:33% fit](../../shared/assets/location.png)
+
+### About Philip
+
+- Software Engineer from Herzogenaurach (HQ of adidas & Puma), Germany 🍻
+- Blogging for **8+ years** about testing Java and Spring Boot applications, plus content creation 🍃
+- Founder of [PragmaTech GmbH](https://pragmatech.digital/) - **Enabling Developers to Frequently Deliver** Software with **More Confidence**
+
+---
+
 <!-- _class: light statement reveal -->
 
 # Which agent do you use?
@@ -156,123 +156,6 @@ Notes:
 <!--
 Notes:
 - Ask in the Zoom chat. The ideas work for all of them. I use Claude Code.
--->
-
----
-
-<!-- _class: light section -->
-
-![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-3.jpg)
-
-## Why now
-
-# Why tests matter more than ever
-
----
-
-<div class="flow big">
-  <div class="sketch accent">🤖 Agent<small>writes code in minutes</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch bad">👀 You<small>review is the new bottleneck</small></div>
-</div>
-
-<!--
-Notes:
-- The agent is fast. You cannot read all of it at that speed.
--->
-
----
-
-<!-- _class: light reveal -->
-
-<div class="flow big">
-  <div class="sketch good">✅ 40 tests<small>all green</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch">🚀 Deploy?<small>Friday, 4 PM</small></div>
-</div>
-
-* Would you click the button?
-
-<!--
-Notes:
-- Story: the agent writes 40 green tests. Pause. Let the chat answer.
--->
-
----
-
-<!-- _class: light statement -->
-
-# Tests are the **steering wheel** of your agent
-
----
-
-<!-- _class: light statement -->
-
-# No tests, no agent. Otherwise the agent **goes wild**
-
-<!--
-Notes:
-- Tests are non-negotiable. Without them nothing stops the agent from breaking things at full speed.
--->
-
----
-
-<!-- _class: light reveal -->
-
-## Testing was often an afterthought
-
-<div class="flow big">
-  <div class="sketch bad">🤷 Did not care<small>"we test later"</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch bad">📋 Copy and paste<small>what others did</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch bad">📊 80% coverage<small>no meaning</small></div>
-</div>
-
-* Many teams were already here before the agents
-
-<!--
-Notes:
-- Be kind: this is normal, not a failure of one team. The pressure was on features.
--->
-
----
-
-<!-- _class: light reveal -->
-
-## Now the agent makes it worse
-
-<div class="flow big">
-  <div class="sketch accent">🤖 Agent suggests<small>tests and code</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch bad">👍 You accept<small>no judgment</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch bad">🛡️ Feeling of safety<small>but it is false</small></div>
-</div>
-
-* You cannot judge a test if you never learned what a good one is
-
-<!--
-Notes:
-- The risk is not the agent. The risk is blind trust plus missing judgment.
--->
-
----
-
-<!-- _class: light -->
-
-## Back to your poll
-
-<div class="flow big">
-  <div class="sketch accent">📊 Your poll results<small>live from Menti</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch good">🏛️ The three pillars<small>our way out</small></div>
-</div>
-
-<!--
-Notes:
-- TODO: show the live Menti results here (trust in agent tests, how testing was treated).
-- Link it: this is why the three pillars matter.
 -->
 
 ---
@@ -727,20 +610,6 @@ Notes:
 
 ---
 
-<!-- _class: light -->
-
-<div class="roof">
-  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
-  <div class="pillars">
-    <div class="pillar"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
-    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
-    <div class="pillar"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
-  </div>
-  <div class="floor">your codebase</div>
-</div>
-
----
-
 <!-- _class: light section -->
 
 ![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-2.jpg)
@@ -894,20 +763,6 @@ Notes:
 
 ---
 
-<!-- _class: light -->
-
-<div class="roof">
-  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
-  <div class="pillars">
-    <div class="pillar"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
-    <div class="pillar"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
-    <div class="pillar on"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
-  </div>
-  <div class="floor">your codebase</div>
-</div>
-
----
-
 <!-- _class: light section -->
 
 ![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-4.jpg)
@@ -1054,202 +909,158 @@ Notes:
 
 ---
 
-<!-- _class: light -->
-
-<div class="roof">
-  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
-  <div class="pillars">
-    <div class="pillar on"><span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span></div>
-    <div class="pillar on"><span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span></div>
-    <div class="pillar on"><span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span></div>
-  </div>
-  <div class="floor">your codebase</div>
-</div>
-
-<!--
-Notes:
-- Summary: three pillars hold the speed of your agent. Trustworthy tests, fast tests, short feedback.
-- Ask: which pillar is the weakest in your project? Answer in the chat.
--->
-
----
-
-<!-- _class: light statement -->
-
-# The agent gives you speed. The **three pillars** keep the roof up.
-
----
-
-<!-- _class: light reveal -->
-
-## Do this on Monday
-
-1. Run the suite, measure the time
-2. Tell the agent the fast command
-3. Add a hook for affected tests
-4. Run mutation testing on one module
-5. Add a reviewer agent for tests
-
-<!--
-Notes:
-- Free takeaway: the checklist or the skill blueprint.
--->
-
----
-
-<!-- _class: light statement -->
-
-# Your life insurance for agentic development: the **Fast Feedback Engine**
-
-<!--
-Notes:
-- From pragmatech.digital: "a fast and comprehensive safety net, inside your code and your pipeline." North star: confidence in every commit.
-- When AI generates code by the bucket, the bottleneck moves from writing it to verifying it.
--->
-
----
-
-<!-- _class: light quote -->
-
-> I've applied them across **5 repositories** with different Java and Spring Boot versions, and the results were very good in all of them.
-
-Alex, Distinguished Engineer at a Brazilian bank · early course feedback
-
-<!--
-Notes:
-- Real feedback from an early course reader. Do not oversell, read it calmly.
-- More from the same message: the skills held up consistently across very different codebases (this impressed them most), and they walked peers at their company through the skills, with very positive feedback.
-- Attribution: first name and role only, the bank is not named.
--->
-
----
-
-<!-- _class: light section -->
-
-![bg right:33%](../../shared/assets/agentic-testing-spring-boot/abstract-5.jpg)
-
-## The course
-
-# Agentic Spring Boot Testing
-
-<!--
-Notes:
-- Calm block, 3-4 minutes. Page: pragmatech.digital/agentic-spring-boot-testing-course
-- Online course plus the Skill Library you tailor to your project. Works with Claude Code, Codex, Copilot and Cursor.
--->
-
----
-
 <!-- _class: light reveal -->
 
 <style scoped>
-.sketch { padding: 0.45em 0.5em; font-size: 0.95em; }
-.two { gap: 14px; }
-ul { margin-top: 0.4em; }
+.roof { margin-top: 70px; }
+section > ul { display: flex; justify-content: space-around; align-items: flex-start; width: 90%; margin: 0 auto !important; padding: 0; list-style: none; }
+section > ul > li { width: 29%; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; color: var(--pt-link); }
+section > ul > li::marker { content: none; }
+section > ul > li::before { content: ''; display: block; height: 20px; margin: 0 -14px; border: 3px solid var(--pt-link); background: var(--pt-bg-1); border-radius: 6px 6px 2px 2px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); }
+section > ul > li .plate { position: relative; box-sizing: border-box; min-height: 118px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0.4em; font-family: 'Architects Daughter', cursive; font-size: 0.95em; border-left: 3px solid var(--pt-link); border-right: 3px solid var(--pt-link); background: repeating-linear-gradient(90deg, var(--pt-bg-1) 0 15px, rgba(15,23,42,0.12) 15px 19px); box-shadow: 0 0 22px rgba(14,165,233,0.35); }
+section > ul > li .plate::after { content: ''; position: absolute; left: -14px; right: -14px; bottom: -23px; height: 20px; border: 3px solid var(--pt-link); background: var(--pt-bg-1); border-radius: 2px 2px 6px 6px; box-shadow: 2px 3px 0 rgba(15,23,42,0.12); }
+section > ul > li .plate > * { background: var(--pt-bg-1); padding: 0 0.35em; }
+section > ul > li .plate b { font-size: 1.6em; display: block; }
+section > ul > li .plate small { display: block; font-size: 0.65em; color: var(--pt-muted); margin-top: 0.3em; }
+section > ul > li > ul { margin: 36px 0 0; padding-left: 1.1em; font-family: Inter, sans-serif; font-size: 0.72em; line-height: 1.25; color: var(--pt-heading); }
+section > ul > li > ul li { margin: 0.35em 0; }
 </style>
 
-## The Skill Library: 7 skills
-
-<div class="two">
-  <div class="sketch accent">🧱 unit-testing<small>fast, no context bloat</small></div>
-  <div class="sketch accent">🍰 slice-testing<small>right-sized contexts</small></div>
-  <div class="sketch accent">🌐 slice-testing-webmvc<small>web layer, @WebMvcTest</small></div>
-  <div class="sketch accent">🔗 integration-testing<small>full context, still fast</small></div>
-  <div class="sketch accent">🧭 e2e-testing<small>stable end-to-end flows</small></div>
-  <div class="sketch accent">🐳 testcontainers-setup<small>real infra, reused containers</small></div>
+<div class="roof">
+  <div class="top">Agentic development<small>the speed your agent gives you</small></div>
 </div>
 
-* Plus **test-setup-reviewer**: flags test anti-patterns for you
+* <span class="plate"><b>1</b>Trustworthy tests<small>Can I believe green?</small></span>
+  - Skills teach the agent how to test
+  - oasdiff guards your API
+  - Mutation testing on the new code
+* <span class="plate"><b>2</b>Fast tests<small>Is one run cheap?</small></span>
+  - Parallel tests, also for integration tests
+  - Testcontainers managed properly
+  - Context caching, guarded with the Profiler
+* <span class="plate"><b>3</b>Short feedback<small>Do I learn it now?</small></span>
+  - A hook runs the affected tests after each edit
+  - Same command in CI, fail fast
+  - Own environment per session, UI checks with Playwright
 
 <!--
 Notes:
-- Plain Markdown SKILL.md files. You own them, no vendor lock-in, no subscription.
-- Works with Claude Code, Codex, GitHub Copilot, Cursor and any skill-aware agent. Maven and Gradle, Spring Boot 3 and 4.
--->
-
----
-
-<!-- _class: light reveal -->
-
-## Inside every skill
-
-<div class="flow big">
-  <div class="sketch accent">📏 Hard requirements<small>one test type per concern</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch accent">⚡ Parallel by default<small>one cached context per build</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch accent">✅ Good and bad examples<small>from the PetClinic suite</small></div>
-</div>
-
-* The agent picks the right test type **before** it writes a line
-
-<!--
-Notes:
-- Each SKILL.md: Hard requirements, Parallel by default, Example, References.
-- Enforces testing standards, best practices (no @SpringBootTest by default), minimum overhead (LSP navigation) and parallelizability.
-- The skills are tailored per project: that is the variable part.
--->
-
----
-
-<!-- _class: light metrics -->
-
-## Same agent, same app: without and with skills
-
-- **5 / 12** meaningful tests, **38.4 s** without skills
-- **8 / 8** meaningful tests, **4.1 s** with skills
-- **~9x** faster
-
-<!--
-Notes:
-- Illustrative: from a single local run on Spring PetClinic. Say so out loud, do not oversell.
-- Without skills: 12 tests, 5 of 12 with meaningful assertions, 38.4 s. With skills: 8 tests, 8 of 8 meaningful, 4.1 s.
--->
-
----
-
-<!-- _class: light reveal -->
-
-## What you learn
-
-<div class="flow big">
-  <div class="sketch">🚧 Why AI tests<small>are bad by default</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch accent">🧰 Build the harness<small>CLAUDE.md, AGENTS.md, skills</small></div>
-  <div class="arrow">→</div>
-  <div class="sketch good">⚡ Fast daily workflow<small>TDD, PRs, maintenance</small></div>
-</div>
-
-* 6 modules, 25 video lessons, about 3 hours, hands-on in Spring PetClinic
-
-<!--
-Notes:
-- Modules: 1 Why AI tests are bad by default. 2 Building the harness. 3 The Skill Library applied to PetClinic. 4 Making the suite fast. 5 The daily workflow. 6 Wrap-up with a checklist for your team.
-- Insights: context starvation, the four default failures, slice first, one context per build, the reviewer loop, harness over prompts.
-- Prerequisite: you have written Spring Boot tests before. Not a prompt-engineering course.
+- One click per pillar: the pillar and its three points appear together. The roof stands on the pillars at the end.
+- Pillar 1: skill setup with the router skill, oasdiff in the pipeline, mutation testing on the new code.
+- Pillar 2: parallelization (also for integration tests, with proper data setup), one Testcontainers container per build, context caching tracked with the Spring Test Profiler.
+- Pillar 3: hook after each edit, same command in CI, isolated environment per worktree and Playwright MCP.
 -->
 
 ---
 
 <!-- _class: light -->
 
-## Webinar offer: 24 hours only
+![bg right:55% fit](../../shared/assets/agentic-testing-spring-boot/course-social-preview.png)
 
-<div class="flow big">
-  <div class="sketch accent">🎓 Course or Bundle<small>30% off for 24 hours</small></div>
-  <div class="arrow">+</div>
-  <div class="sketch accent">📞 1:1 video call<small>1 hour, first 10 buyers</small></div>
-</div>
+## The course
+
+* **3 hours** of video content
+* My **best practices**, in detail
+* The core: the **Skill Library**
 
 <!--
 Notes:
-- 30% off the Course Edition (329 EUR list, 1 seat) and the Bundle Edition (490 EUR list, 1 seat, adds Masterclass, TDD and Mockito courses). Regional discount is already included on top. Say the final prices from the checkout page.
-- 1:1 call: 1 hour on your setup, a problem at work or your test strategy. Worth 199 EUR. Included for the first 10 buyers of Course or Bundle in the next 24 hours.
-- Say the end time in UTC and Berlin time. Put the link in the chat.
-- Who it is not for: no Spring Boot testing basics yet (start with the Bundle) or not willing to let an agent touch your tests.
-- 60-day money-back guarantee: one email, no questions asked. 12 months of skill updates.
-- If today was enough, that is fine too.
+- Calm block, 3 minutes. Page: pragmatech.digital/agentic-spring-boot-testing-course
+- High level: an on-demand course, 25 video lessons, about 3 hours (the social preview and the page say 3 hours), hands-on in Spring PetClinic. 6 modules from "why AI tests are bad by default" to the daily workflow.
+- The core is the Skill Library: seven skills as plain Markdown files, for Claude Code, Codex, GitHub Copilot and Cursor. Maven and Gradle, Spring Boot 3 and 4.
+- Demo numbers from one local run on PetClinic (illustrative): without skills 12 tests, 5 of 12 meaningful, 38.4 s. With skills 8 tests, 8 of 8 meaningful, 4.1 s.
+- 12 months of skill updates. Course Edition 329 EUR, Bundle Edition 490 EUR (adds Masterclass, TDD and Mockito courses).
 -->
+
+---
+
+<!-- _class: light -->
+
+<style scoped>
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 0.8em; }
+.case { padding: 0.9em 1em; text-align: center; background: #fff; border: 3px solid var(--pt-link); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.14); font-family: 'Architects Daughter', cursive; }
+.case:nth-child(2) { border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px; }
+.case .who { font-size: 1.3em; color: var(--pt-heading); }
+.case .big { font-size: 3.2em; line-height: 1.1; color: #16a34a; margin: 0.1em 0; }
+.case .pct { font-size: 1.4em; color: #16a34a; }
+.case small { display: block; font-size: 0.8em; color: var(--pt-muted); margin-top: 0.3em; }
+p.lead { margin-top: 1em; font-size: 1.1em; }
+</style>
+
+## Years of experience go into it
+
+<div class="cases">
+  <div class="case"><div class="who">ImmoScout24</div><div class="big">26 → 12 min</div><div class="pct">54% faster build</div><small>102k lines of code, in 3 weeks</small></div>
+  <div class="case"><div class="who">AboutBits</div><div class="big">15 → 3 min</div><div class="pct">80% faster build</div><small>134k lines of code, in 2 weeks</small></div>
+</div>
+
+<p class="lead">The same patterns I use with teams, written down for your agent.</p>
+
+<!--
+Notes:
+- Real customer results from pragmatech.digital (success stories).
+- ImmoScout24: an abstract integration test class used @DirtiesContext and forced a new Spring context for every test. We removed it, made dozens of integration tests share one cached context and cleaned up the data setup. Each pull request waited 26 minutes before.
+- AboutBits: resource-heavy integration tests and a setup that could not run in parallel. We removed shared mutable state and enabled JUnit parallelization. Developers now get feedback within a coffee break.
+- That is the knowledge, from years of Spring Boot testing, that went into the course and the skills.
+-->
+
+---
+
+<!-- _class: light -->
+
+<style scoped>
+.offer { display: flex; align-items: stretch; gap: 14px; margin-top: 0.5em; }
+.offer .card { flex: 1; padding: 0.5em 0.8em 0.6em; text-align: center; background: #fff; border: 3px solid var(--pt-link); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.14); font-family: 'Architects Daughter', cursive; }
+.offer .card:nth-child(3) { border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px; }
+.offer .big { font-size: 3.2em; line-height: 1.05; color: var(--pt-link); }
+.offer .what { font-size: 1.3em; color: var(--pt-heading); }
+.offer .card small { display: block; font-size: 0.8em; color: var(--pt-muted); margin-top: 0.2em; }
+.offer .plus { align-self: center; font-size: 2.4em; color: var(--pt-link); font-family: 'Architects Daughter', cursive; }
+.chat { display: block; width: fit-content; margin: 0.6em auto 0; padding: 0.25em 1.2em; font-family: 'Architects Daughter', cursive; font-size: 1.25em; color: #fff; background: var(--pt-link); border-radius: 999px; box-shadow: 2px 3px 0 rgba(15, 23, 42, 0.18); }
+.fb { margin-top: 0.7em; padding: 0.5em 1em; border-left: 5px solid var(--pt-link); background: rgba(2, 132, 199, 0.07); font-size: 0.78em; line-height: 1.3; }
+.fb small { display: block; margin-top: 0.2em; color: var(--pt-muted); }
+.guar { margin-top: 0.7em; padding: 0.4em; text-align: center; font-family: 'Architects Daughter', cursive; font-size: 1.3em; color: #fff; background: #16a34a; border-radius: 12px; box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.18); }
+</style>
+
+## Webinar offer: the next 24 hours
+
+<div class="offer">
+  <div class="card"><div class="big">30% off</div><div class="what">the course</div><small>Course or Bundle Edition</small></div>
+  <div class="plus">+</div>
+  <div class="card"><div class="big">1 hour</div><div class="what">1:1 Consulting Call</div><small>live video call with me</small></div>
+</div>
+
+<span class="chat">👉 Link in the chat</span>
+
+<div class="fb">"I've applied them across <b>5 repositories</b> with different Java and Spring Boot versions, and the results were very good in all of them."<small>Alex, Distinguished Engineer at a Brazilian bank · early course feedback</small></div>
+
+<div class="guar">🛡️ 60-day money-back guarantee</div>
+
+<!--
+Notes:
+- Say the end time in UTC and Berlin time. Put the link in the chat.
+- 30% off the Course Edition (329 EUR list) and the Bundle Edition (490 EUR list). Regional discount is already included on top. Read the final prices from the checkout page.
+- 1:1 Consulting Call: 1 hour on your setup, a problem at work or your test strategy. Worth 199 EUR. First 10 buyers of Course or Bundle in the next 24 hours.
+- Early feedback: real quote from an early course reader. Read it calmly, do not oversell. First name and role only.
+- 60-day guarantee: one email, no questions asked.
+- Who it is not for: no Spring Boot testing basics yet (start with the Bundle) or not willing to let an agent touch your tests.
+-->
+
+---
+
+<!-- _class: light statement reveal -->
+<!-- _paginate: false -->
+
+<!--
+Notes:
+- One line per click (fragmented list, works in the HTML deck only).
+- The agent can write the code and the tests, but the pager still rings for you.
+-->
+
+# You can delegate the typing.
+* You can't delegate the ownership.
+* **You** get paged at 3 AM.
+* Invest in a test suite that gives you **confidence in every commit**.
 
 ---
 
