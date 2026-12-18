@@ -51,15 +51,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# "assets/x" -> "assets/generated/x" also covers "../../shared/assets/x".
-for generated_dir in "${GENERATED_DIRS[@]}"; do
-  [ -d "$generated_dir" ] || continue
-  for img in "$generated_dir"/**/*(N.); do
-    relative_path="${img#$generated_dir/}"
-    sed -i '' "s|assets/$relative_path|assets/generated/$relative_path|g" "$MARKDOWN_FILE"
-  done
-done
-
+# Swaps run first, so they match the original asset paths. The generated/ rewrite follows.
 if [ -f pdf-swaps.txt ]; then
   while read -r animated still; do
     [ -z "$animated" ] && continue
@@ -71,6 +63,15 @@ if [ -f pdf-swaps.txt ]; then
     fi
   done < pdf-swaps.txt
 fi
+
+# "assets/x" -> "assets/generated/x" also covers "../../shared/assets/x".
+for generated_dir in "${GENERATED_DIRS[@]}"; do
+  [ -d "$generated_dir" ] || continue
+  for img in "$generated_dir"/**/*(N.); do
+    relative_path="${img#$generated_dir/}"
+    sed -i '' "s|assets/$relative_path|assets/generated/$relative_path|g" "$MARKDOWN_FILE"
+  done
+done
 
 echo "Generating PDF: $OUTPUT_PDF"
 # `< /dev/null` is required: marp waits for stdin when run in a pipe or script.
